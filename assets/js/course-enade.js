@@ -118,7 +118,7 @@
   }
   function render(){
     const term=$("courseSearch").value.trim().toLocaleLowerCase("pt-BR");
-    const brand=$("courseBrand").value, track=$("courseTrack").value, status=$("courseStatus").value;
+    const brand=$("courseBrand").value, track=$("courseTrack").value, status=$("courseStatus").value, ies=$("courseIes")?.value||"", modality=$("courseModality")?.value||"";
     const filtered=rows.filter(r=>{
       const hay=[r["MARCA"],r["NOME DA IES"],r["NOME DO CURSO"],r["CÓDIGO DO CURSO"],r["CÓDIGO CINE RÓTULO"],r["CINE RÓTULO"],r.area].join(" ").toLocaleLowerCase("pt-BR");
       return (!term||hay.includes(term))&&(!brand||r["MARCA"]===brand)&&(!track||r.track===track)&&(!status||r.status===status)&&(!ies||(String(r["CÓDIGO DA IES"]||"")+" · "+String(r["NOME DA IES"]||"IES não identificada"))===ies)&&(!modality||norm(r["MODALIDADE"])===modality);
