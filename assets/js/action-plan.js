@@ -51,5 +51,39 @@
     const csv="\uFEFF"+[cols.map(q).join(";"),...actions.map(a=>cols.map(c=>q(a[c])).join(";"))].join("\r\n");
     const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"})),a=make("a");a.href=url;a.download="ENADE_Intelligence_Plano_de_Acao.csv";a.click();URL.revokeObjectURL(url);
   });
+  window.ENadeActionPlan = {
+    createFromCourse(course) {
+      if (!course || !$("actionForm")) return;
+      resetForm();
+      const institution = [course.brand, course.iesName].filter(Boolean).join(" · ");
+      const courseRef = [course.courseName, course.courseCode ? "e-MEC " + course.courseCode : ""].filter(Boolean).join(" · ");
+      const statusLabel = course.status === "enquadrado_candidato" ? "Enquadrado candidato" : course.status === "divergencia_cadastral" ? "Divergência cadastral" : "Sem correspondência na matriz 2026";
+      $("actionTitle").value = (course.status === "divergencia_cadastral" ? "Conferir cadastro CINE / grau — " : "Validar enquadramento ENADE — ") + (course.courseName || "curso");
+      $("actionInstitution").value = institution;
+      $("actionCourse").value = courseRef;
+      $("actionCategory").value = course.status === "divergencia_cadastral" ? "Cadastro e-MEC / CINE" : "Enquadramento de cursos";
+      $("actionPriority").value = "Média";
+      $("actionStatus").value = "Não iniciada";
+      const details = [
+        "Ação originada no Portfólio e Matrizes — cruzamento e-MEC × matriz ENADE 2026.",
+        "Marca: " + (course.brand || "Não informada"),
+        "IES: " + (course.iesName || "Não informada") + (course.iesCode ? " (código " + course.iesCode + ")" : ""),
+        "Curso: " + (course.courseName || "Não informado") + (course.courseCode ? " (código e-MEC " + course.courseCode + ")" : ""),
+        "Grau / modalidade: " + [course.degree, course.modality].filter(Boolean).join(" / "),
+        "CINE: " + [course.cineCode, course.cineLabel].filter(Boolean).join(" — "),
+        "Trilha / área: " + [course.track, course.area].filter(Boolean).join(" / "),
+        "Resultado do cruzamento: " + statusLabel,
+        course.workflowStatus ? "Status do acompanhamento: " + course.workflowStatus : "",
+        course.note ? "Observação do cruzamento: " + course.note : "",
+        course.workflowNote ? "Observação registrada na fila: " + course.workflowNote : "",
+        "Nota: registro preliminar para análise. O resultado do cruzamento não constitui, isoladamente, confirmação de obrigação, dispensa ou irregularidade. Validar edital, matriz, PPC e cadastro oficial."
+      ].filter(Boolean);
+      $("actionNotes").value = details.join("\n");
+      $("actionFormFeedback").textContent = "Dados do curso carregados. Revise e salve para cadastrar a ação.";
+      document.querySelector('[data-page="plano-acao"]')?.click();
+      $("actionForm").scrollIntoView({behavior:"smooth",block:"start"});
+      $("actionTitle").focus();
+    }
+  };
   render();
 })();
