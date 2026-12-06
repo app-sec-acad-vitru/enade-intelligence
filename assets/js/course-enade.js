@@ -57,10 +57,31 @@
     fill("courseIes",rows.map(r=>String(r["CÓDIGO DA IES"]||"")+" · "+String(r["NOME DA IES"]||"IES não identificada")));
     fill("courseModality",rows.map(r=>norm(r["MODALIDADE"])));
   }
+  const workflowKey="enade-intelligence-course-workflow-v1";
+  let workflowState={};
+  try{workflowState=JSON.parse(localStorage.getItem(workflowKey)||"{}")||{};}catch(e){workflowState={};}
+  const workflowId=r=>[r["CÓDIGO DA IES"],r["CÓDIGO DO CURSO"],r["CÓDIGO CINE RÓTULO"],r.GRAU].map(v=>String(v??"").trim()).join("::");
+  const workflowDefault=r=>r.status==="enquadrado_candidato"?"Pendente de análise":r.status==="divergencia_cadastral"?"Correção cadastral necessária":"Pendente de análise";
+  function saveWorkflow(id,field,value){workflowState[id]={...(workflowState[id]||{}),[field]:value};try{localStorage.setItem(workflowKey,JSON.stringify(workflowState));}catch(e){$("workflowSummary").textContent="Não foi possível salvar neste navegador. Exporte o acompanhamento CSV.";}}
+  function renderWorkflow(){
+    const host=$("courseWorkflowTable");if(!host||!rows.length)return;
+    const records=rows.map(r=>{const id=workflowId(r),saved=workflowState[id]||{};return {r,id,status:saved.status||workflowDefault(r),note:saved.note||""};});
+    const term=($("workflowSearch")?.value||"").toLocaleLowerCase("pt-BR"),filter=$("workflowStatusFilter")?.value||"";
+    const filtered=records.filter(x=>{const hay=[x.r.MARCA,x.r["NOME DA IES"],x.r["NOME DO CURSO"],x.r["CÓDIGO DO CURSO"],x.r["CÓDIGO CINE RÓTULO"]].join(" ").toLocaleLowerCase("pt-BR");return (!term||hay.includes(term))&&(!filter||x.status===filter);});
+    const counts={};records.forEach(x=>counts[x.status]=(counts[x.status]||0)+1);
+    $("workflowSummary").innerHTML=Object.entries(counts).map(([k,v])=>'<div><b>'+v.toLocaleString("pt-BR")+'</b><small>'+k+'</small></div>').join("");
+    if(!filtered.length){host.textContent="Nenhum registro encontrado para os filtros selecionados.";return;}
+    const table=document.createElement("table");table.className="course-table workflow-table";const head=document.createElement("thead"),hr=document.createElement("tr");["Marca / IES","Curso / código e-MEC","Grau / modalidade","CINE / área ENADE","Resultado do cruzamento","Acompanhamento","Observação"].forEach(t=>{const th=document.createElement("th");th.textContent=t;hr.append(th);});head.append(hr);table.append(head);
+    const body=document.createElement("tbody");filtered.forEach(x=>{const r=x.r,tr=document.createElement("tr");[String(r.MARCA||"")+" · "+String(r["NOME DA IES"]||""),String(r["NOME DO CURSO"]||"")+" · "+String(r["CÓDIGO DO CURSO"]||""),String(r.GRAU||"")+" · "+String(r.MODALIDADE||""),String(r["CÓDIGO CINE RÓTULO"]||"Ausente")+" · "+String(r.area||r["CINE RÓTULO"]||"—"),labelStatus(r.status)].forEach(v=>cell(tr,v));
+      const tdStatus=document.createElement("td"),select=document.createElement("select");select.className="workflow-select";["Pendente de análise","Em validação técnica","Correção cadastral necessária","Validado","Sem ação nesta edição"].forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v;select.append(o);});select.value=x.status;select.addEventListener("change",()=>{saveWorkflow(x.id,"status",select.value);renderWorkflow();});tdStatus.append(select);tr.append(tdStatus);
+      const tdNote=document.createElement("td"),input=document.createElement("input");input.className="workflow-note";input.type="text";input.placeholder="Registrar evidência ou encaminhamento";input.value=x.note;input.addEventListener("change",()=>saveWorkflow(x.id,"note",input.value));tdNote.append(input);tr.append(tdNote);body.append(tr);});table.append(body);host.replaceChildren(table);
+  }
+  function exportWorkflow(){const cols=["MARCA","CÓDIGO DA IES","NOME DA IES","CÓDIGO DO CURSO","NOME DO CURSO","GRAU","MODALIDADE","CÓDIGO CINE RÓTULO","CINE RÓTULO","track","area","status","workflow_status","workflow_note"];const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';const data=rows.map(r=>{const s=workflowState[workflowId(r)]||{};return {...r,workflow_status:s.status||workflowDefault(r),workflow_note:s.note||""};});const csv="\\uFEFF"+[cols.map(q).join(";"),...data.map(r=>cols.map(k=>q(r[k])).join(";"))].join("\\r\\n");const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download="ENADE_2026_Acompanhamento_Cursos_IES.csv";a.click();URL.revokeObjectURL(url);}
   function renderDashboard(){
     const panel=$("courseExecutive");if(!panel)return;panel.hidden=false;
     const count=s=>rows.filter(r=>r.status===s).length;
     renderImpactTables();
+    renderWorkflow();
     const matched=count("enquadrado_candidato"),issues=count("divergencia_cadastral"),unmatched=count("nao_enquadrado_na_matriz");
     const pct=rows.length?Math.round(matched/rows.length*100):0;
     const kpis=[["Cursos ativos",rows.length],["Enquadrados candidatos",matched],["Divergências cadastrais",issues],["Sem correspondência",unmatched],["Cobertura candidata",pct+"%"]];
@@ -175,6 +196,8 @@
       page=1;render();
     }catch(e){$("courseResults").textContent="Não foi possível processar a planilha: "+e.message;}
   });
-  $("exportCourseCsv")?.addEventListener("click",exportFilteredCsv);\n  ["courseSearch","courseBrand","courseTrack","courseIes","courseModality","courseStatus"].forEach(id=>$(id).addEventListener(id==="courseSearch"?"input":"change",()=>{page=1;render();}));
+  $("exportCourseCsv")?.addEventListener("click",exportFilteredCsv);
+  $("exportCourseWorkflow")?.addEventListener("click",exportWorkflow);
+  ["workflowSearch","workflowStatusFilter"].forEach(id=>$(id)?.addEventListener(id==="workflowSearch"?"input":"change",renderWorkflow));\n  ["courseSearch","courseBrand","courseTrack","courseIes","courseModality","courseStatus"].forEach(id=>$(id).addEventListener(id==="courseSearch"?"input":"change",()=>{page=1;render();}));
   init();
 })();
