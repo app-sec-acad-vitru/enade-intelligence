@@ -29,6 +29,55 @@
     return {status:"nao_enquadrado_na_matriz"};
   }
   function cell(tr,text){const td=document.createElement("td");td.textContent=text;tr.append(td);}
+  const labelStatus=s=>s==="enquadrado_candidato"?"Enquadrado candidato":s==="divergencia_cadastral"?"Divergência cadastral":"Sem correspondência";
+  function addBarList(targetId,groups){
+    const target=$(targetId);if(!target)return;target.replaceChildren();
+    const max=Math.max(1,...groups.map(g=>g.total));
+    groups.forEach(g=>{
+      const row=document.createElement("div");row.className="course-bar-row";
+      const head=document.createElement("div");head.className="course-bar-head";
+      const name=document.createElement("b");name.textContent=g.name;
+      const count=document.createElement("span");count.textContent=g.total.toLocaleString("pt-BR")+" cursos";
+      head.append(name,count);
+      const bar=document.createElement("div");bar.className="course-bar";
+      [["enquadrado_candidato","matched"],["divergencia_cadastral","issues"],["nao_enquadrado_na_matriz","unmatched"]].forEach(([status,cls])=>{
+        const n=g[status]||0;if(!n)return;const seg=document.createElement("i");seg.className=cls;seg.style.width=(n/max*100)+"%";seg.title=labelStatus(status)+": "+n;bar.append(seg);
+      });
+      row.append(head,bar);target.append(row);
+    });
+  }
+  function renderDashboard(){
+    const panel=$("courseExecutive");if(!panel)return;panel.hidden=false;
+    const count=s=>rows.filter(r=>r.status===s).length;
+    const matched=count("enquadrado_candidato"),issues=count("divergencia_cadastral"),unmatched=count("nao_enquadrado_na_matriz");
+    const pct=rows.length?Math.round(matched/rows.length*100):0;
+    const kpis=[["Cursos ativos",rows.length],["Enquadrados candidatos",matched],["Divergências cadastrais",issues],["Sem correspondência",unmatched],["Cobertura candidata",pct+"%"]];
+    $("courseKpis").replaceChildren();
+    kpis.forEach(([name,value])=>{const card=document.createElement("div");card.className="course-kpi";const strong=document.createElement("b");strong.textContent=typeof value==="number"?value.toLocaleString("pt-BR"):value;const small=document.createElement("small");small.textContent=name;card.append(strong,small);$("courseKpis").append(card);});
+    const brands=[...new Set(rows.map(r=>norm(r["MARCA"])||"Sem marca"))].sort();
+    addBarList("courseByBrand",brands.map(name=>{const subset=rows.filter(r=>(norm(r["MARCA"])||"Sem marca")===name);return {name,total:subset.length,enquadrado_candidato:subset.filter(r=>r.status==="enquadrado_candidato").length,divergencia_cadastral:subset.filter(r=>r.status==="divergencia_cadastral").length,nao_enquadrado_na_matriz:subset.filter(r=>r.status==="nao_enquadrado_na_matriz").length};}));
+    const tracks=[...new Set(rows.filter(r=>r.track).map(r=>r.track))].sort();
+    const groups=tracks.map(name=>{const subset=rows.filter(r=>r.track===name);return {name,total:subset.length,enquadrado_candidato:subset.length};});
+    groups.push({name:"Sem correspondência / divergência",total:unmatched+issues,nao_enquadrado_na_matriz:unmatched,divergencia_cadastral:issues});
+    addBarList("courseByTrack",groups);
+    const issueRows=rows.filter(r=>r.status==="divergencia_cadastral");
+    $("courseIssueCount").textContent=issueRows.length.toLocaleString("pt-BR");
+    const issueList=$("courseIssueList");issueList.replaceChildren();
+    if(!issueRows.length){issueList.textContent="Nenhuma divergência cadastral identificada nesta importação.";return;}
+    const table=document.createElement("table");table.className="course-table";const head=document.createElement("tr");
+    ["Marca / IES","Curso","Grau","Código e-MEC","CINE","Motivo"].forEach(x=>{const th=document.createElement("th");th.textContent=x;head.append(th);});
+    const thead=document.createElement("thead");thead.append(head);table.append(thead);const body=document.createElement("tbody");
+    issueRows.forEach(r=>{const tr=document.createElement("tr");[norm(r["MARCA"])+" · "+norm(r["NOME DA IES"]),norm(r["NOME DO CURSO"]),norm(r["GRAU"]),norm(r["CÓDIGO DO CURSO"]),norm(r["CÓDIGO CINE RÓTULO"])||"Ausente",r.note||"Código CINE ausente ou não informado"].forEach(v=>cell(tr,v));body.append(tr);});
+    table.append(body);issueList.append(table);
+  }
+  function exportFilteredCsv(){
+    const term=$("courseSearch").value.trim().toLocaleLowerCase("pt-BR"),brand=$("courseBrand").value,track=$("courseTrack").value,status=$("courseStatus").value;
+    const filtered=rows.filter(r=>{const hay=[r["MARCA"],r["NOME DA IES"],r["NOME DO CURSO"],r["CÓDIGO DO CURSO"],r["CÓDIGO CINE RÓTULO"],r["CINE RÓTULO"],r.area].join(" ").toLocaleLowerCase("pt-BR");return (!term||hay.includes(term))&&(!brand||r["MARCA"]===brand)&&(!track||r.track===track)&&(!status||r.status===status);});
+    const cols=["MARCA","CÓDIGO DA IES","NOME DA IES","CÓDIGO DO CURSO","NOME DO CURSO","GRAU","MODALIDADE","SITUACAO DO CURSO","CÓDIGO CINE RÓTULO","CINE RÓTULO","track","area","status","note"];
+    const quote=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
+    const csv="\\uFEFF"+[cols.map(quote).join(";"),...filtered.map(r=>cols.map(c=>quote(r[c])).join(";"))].join("\\r\\n");
+    const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download="ENADE_2026_Enquadramento_Cursos.csv";a.click();URL.revokeObjectURL(url);
+  }
   function render(){
     const term=$("courseSearch").value.trim().toLocaleLowerCase("pt-BR");
     const brand=$("courseBrand").value, track=$("courseTrack").value, status=$("courseStatus").value;
@@ -39,7 +88,7 @@
     const totalPages=Math.max(1,Math.ceil(filtered.length/pageSize)); page=Math.min(page,totalPages);
     const visible=filtered.slice((page-1)*pageSize,page*pageSize);
     $("courseBaseCount").textContent=rows.length+" cursos ativos";
-    $("courseSummary").replaceChildren();
+    renderDashboard();\n    $("courseSummary").replaceChildren();
     const stats=[
       [rows.length,"Registros ativos"],
       [rows.filter(r=>r.status==="enquadrado_candidato").length,"Enquadrados candidatos"],
@@ -88,6 +137,6 @@
       page=1;render();
     }catch(e){$("courseResults").textContent="Não foi possível processar a planilha: "+e.message;}
   });
-  ["courseSearch","courseBrand","courseTrack","courseStatus"].forEach(id=>$(id).addEventListener(id==="courseSearch"?"input":"change",()=>{page=1;render();}));
+  $("exportCourseCsv")?.addEventListener("click",exportFilteredCsv);\n  ["courseSearch","courseBrand","courseTrack","courseStatus"].forEach(id=>$(id).addEventListener(id==="courseSearch"?"input":"change",()=>{page=1;render();}));
   init();
 })();
