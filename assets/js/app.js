@@ -140,7 +140,7 @@
     const institution=document.getElementById("portfolioInstitution")?.value||"";
     const match=document.getElementById("portfolioMatch")?.value||"";
     const courses=currentPortfolio.courses.filter(c=>(!term||c.course_name.toLocaleLowerCase("pt-BR").includes(term))&&(!institution||c.institution===institution)&&(!match||c.matrix_match_status===match));
-    const exact=courses.filter(c=>c.matrix_match_status==="exact_title_match").length;
+    const exact=courses.filter(c=>c.matrix_match_status==="candidate_name_match_pending_cine").length;
     document.getElementById("portfolioCount").textContent=courses.length+" de "+currentPortfolio.courses.length+" ofertas";
     document.getElementById("portfolioSummary").innerHTML="<div><b>"+courses.length+"</b><small>ofertas na seleção</small></div><div><b>"+exact+"</b><small>correspondências nominais candidatas</small></div><div><b>"+(courses.length-exact)+"</b><small>sem correspondência identificada</small></div>";
     list.replaceChildren();
@@ -149,12 +149,12 @@
       const card=document.createElement("article");card.className="document-card";
       const top=document.createElement("div");top.className="document-card-top";
       const org=document.createElement("span");org.className="document-type";org.textContent=c.institution;
-      const status=document.createElement("span");status.className="document-status";status.textContent=c.matrix_match_status==="exact_title_match"?"Correspondência nominal candidata":"Sem correspondência identificada na amostra";
+      const status=document.createElement("span");status.className="document-status";status.textContent=c.matrix_match_status==="candidate_name_match_pending_cine"?"Correspondência nominal — validar CINE/e-MEC":"Sem correspondência nominal na amostra";
       top.append(org,status);
       const title=document.createElement("h3");title.textContent=c.course_name;
       const desc=document.createElement("p");desc.className="document-subject";desc.textContent=c.degree_type+" · "+c.modality;
       const note=document.createElement("p");note.className="portfolio-note";
-      if(c.matrix_match_status==="exact_title_match"){const matrixTitles={"doc_portaria_inep_155_2026":"Portaria INEP nº 155/2026 — Bacharelado em Arquitetura e Urbanismo","doc_portaria_inep_156_2026":"Portaria INEP nº 156/2026 — Bacharelado em Ciências Biológicas","doc_portaria_inep_157_2026":"Portaria INEP nº 157/2026 — Bacharelado em Ciência da Computação","doc_portaria_inep_169_2026":"Portaria INEP nº 169/2026 — Tecnologia em Análise e Desenvolvimento de Sistemas"};note.textContent="Matriz candidata: "+(matrixTitles[c.matrix_document_id]||"Portaria específica cadastrada")+". Confirmar código e-MEC e enquadramento CINE Brasil.";}
+      if(c.matrix_match_status==="candidate_name_match_pending_cine"){const matrixTitles={"doc_portaria_inep_155_2026":"Portaria INEP nº 155/2026 — Bacharelado em Arquitetura e Urbanismo","doc_portaria_inep_156_2026":"Portaria INEP nº 156/2026 — Bacharelado em Ciências Biológicas","doc_portaria_inep_157_2026":"Portaria INEP nº 157/2026 — Bacharelado em Ciência da Computação","doc_portaria_inep_169_2026":"Portaria INEP nº 169/2026 — Tecnologia em Análise e Desenvolvimento de Sistemas"};note.textContent="Matriz candidata: "+(matrixTitles[c.matrix_document_id]||"Portaria específica cadastrada")+". Confirmar grau acadêmico, código e-MEC e rótulo CINE Brasil antes de concluir o enquadramento.";}
       else {note.textContent="Não foi identificada correspondência nominal direta entre esta oferta e as matrizes específicas cadastradas nesta amostra. Isso não significa ausência de avaliação ou dispensa do ENADE.";}
       const actions=document.createElement("div");actions.className="document-actions";
       const a=document.createElement("a");a.href=c.catalog_url;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Consultar catálogo institucional ↗";actions.append(a);
