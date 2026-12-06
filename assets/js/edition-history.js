@@ -1,7 +1,7 @@
 (()=>{
  const $=id=>document.getElementById(id); const baseUrl="data/course-enade-matrix-2026.json"; let nextMatrix=null, emecRows=null;
  const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
- const norm=s=>String(s??"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").trim().toLocaleLowerCase("pt-BR");
+ const norm=s=>String(s??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim().toLocaleLowerCase("pt-BR");
  const degree=s=>norm(s).replace("tecnologico","tecnologico");
  function flatten(m){const a=[];(m.tracks||[]).forEach(t=>(t.areas||[]).forEach(x=>a.push({id:x.id||"",track:t.name||t.id||"",area:x.assessment_area||"",degree:x.degree_required||t.degree_required||"",codes:[...(x.cine_codes||[])].map(String).sort(),labels:[...(x.cine_labels||[])].map(String).sort(),source:x.source_url||""})));return a}
  function signature(x){return [norm(x.track),norm(x.area)].join("|")}
