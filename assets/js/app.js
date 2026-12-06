@@ -41,23 +41,91 @@
   const now = new Date();
   document.getElementById("today").textContent = new Intl.DateTimeFormat("pt-BR",{day:"2-digit",month:"long",year:"numeric"}).format(now);
   document.getElementById("year").textContent = now.getFullYear();
+  let currentCatalog = null;
+  const modalityLabels = {
+    enade_bacharelado_cst:"Bacharelados e CST",
+    enade_licenciaturas_teorica_pnd:"PND / Avaliação Teórica",
+    enade_licenciaturas_pratica:"Avaliação da Prática",
+    enamed_medicina:"ENAMED"
+  };
+  const statusLabels = {
+    vigente:"Vigente (cadastro)",
+    vigente_conforme_mec_normas:"Vigente conforme MEC Normas",
+    retificado_em_2026_06_12:"Retificado em 12/06/2026",
+    retificado_em_2026_08_28_e_2026_10_01:"Retificações identificadas",
+    republicado:"Republicado",
+    republicado_e_retificado:"Republicado e retificado",
+    versao_republicada:"Versão republicada",
+    versao_republicada_com_retificacoes_posteriores:"Republicado com retificações posteriores",
+    retificacao_vinculada:"Retificação vinculada",
+    listado_no_portal_inep:"Listado no portal do INEP",
+    referencia_estrutural:"Referência estrutural",
+    referencia_citada_requer_leitura_integral:"Referência citada — leitura integral pendente",
+    vigencia_e_conversao_a_verificar:"Vigência/conversão a verificar"
+  };
+  function renderDocuments() {
+    const list = document.getElementById("documentList");
+    if (!list || !currentCatalog) return;
+    const term = (document.getElementById("documentSearch")?.value || "").trim().toLocaleLowerCase("pt-BR");
+    const modality = document.getElementById("documentModality")?.value || "";
+    const docs = [...(currentCatalog.documents || [])].filter(doc => {
+      const text = [doc.title,doc.subject,doc.issuer,doc.document_type,doc.provision_reference].join(" ").toLocaleLowerCase("pt-BR");
+      return (!term || text.includes(term)) && (!modality || (doc.modality_ids || []).includes(modality));
+    });
+    document.getElementById("libraryCount").textContent = docs.length + " de " + currentCatalog.documents.length + " documentos";
+    list.replaceChildren();
+    if (!docs.length) {
+      const empty = document.createElement("div");
+      empty.className = "panel empty";
+      const heading = document.createElement("h3"); heading.textContent = "Nenhum documento encontrado";
+      const desc = document.createElement("p"); desc.textContent = "Revise os termos da busca ou o filtro selecionado.";
+      empty.append(heading,desc); list.append(empty); return;
+    }
+    docs.forEach(doc => {
+      const card = document.createElement("article"); card.className = "document-card";
+      const top = document.createElement("div"); top.className = "document-card-top";
+      const type = document.createElement("span"); type.className = "document-type"; type.textContent = doc.document_type || "Documento";
+      const status = document.createElement("span"); status.className = "document-status"; status.textContent = statusLabels[doc.status] || doc.status || "Status não classificado";
+      top.append(type,status);
+      const title = document.createElement("h3"); title.textContent = doc.title;
+      const subject = document.createElement("p"); subject.className = "document-subject"; subject.textContent = doc.subject || "Assunto não descrito no catálogo.";
+      const meta = document.createElement("div"); meta.className = "document-meta";
+      const issuer = document.createElement("span"); issuer.textContent = "Órgão: " + (doc.issuer || "Não identificado");
+      const issued = document.createElement("span"); issued.textContent = "Ato: " + (doc.issue_date ? new Intl.DateTimeFormat("pt-BR").format(new Date(doc.issue_date+"T12:00:00")) : "Data não cadastrada");
+      meta.append(issuer,issued);
+      const tags = document.createElement("div"); tags.className = "document-tags";
+      (doc.modality_ids || []).forEach(id => { const tag=document.createElement("span"); tag.textContent=modalityLabels[id] || id; tags.append(tag); });
+      const actions = document.createElement("div"); actions.className = "document-actions";
+      const link = document.createElement("a"); link.href = doc.official_url; link.target="_blank"; link.rel="noopener noreferrer"; link.textContent="Consultar fonte oficial ↗";
+      actions.append(link);
+      if (doc.related_document_ids?.length) {
+        const relation = document.createElement("small"); relation.textContent = "Possui documento relacionado no histórico"; actions.append(relation);
+      }
+      card.append(top,title,subject,meta,tags,actions); list.append(card);
+    });
+  }
   async function loadCatalog() {
     try {
       const response = await fetch("data/catalog.json", {cache:"no-store"});
       if (!response.ok) throw new Error("Falha ao carregar catálogo");
-      const catalog = await response.json();
-      document.getElementById("metricModalities").textContent = catalog.modalities.length;
-      document.getElementById("metricSources").textContent = catalog.sources.length;
-      document.getElementById("metricEvents").textContent = catalog.events.length;
-      document.getElementById("metricReference").textContent = new Intl.DateTimeFormat("pt-BR",{day:"2-digit",month:"2-digit",year:"numeric"}).format(new Date(catalog.reference_date+"T12:00:00"));
+      currentCatalog = await response.json();
+      document.getElementById("metricModalities").textContent = currentCatalog.modalities.length;
+      document.getElementById("metricSources").textContent = currentCatalog.sources.length;
+      document.getElementById("metricEvents").textContent = currentCatalog.events.length;
+      document.getElementById("metricDocuments").textContent = (currentCatalog.documents || []).length;
+      renderDocuments();
     } catch (error) {
-      ["metricModalities","metricSources","metricEvents","metricReference"].forEach(id => {
+      ["metricModalities","metricSources","metricEvents","metricDocuments"].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.textContent = "Indisponível";
       });
+      const list=document.getElementById("documentList");
+      if(list) list.textContent="Não foi possível carregar o acervo. Consulte o repositório de dados do projeto.";
       console.error("Não foi possível carregar o catálogo oficial.", error);
     }
   }
+  document.getElementById("documentSearch")?.addEventListener("input",renderDocuments);
+  document.getElementById("documentModality")?.addEventListener("change",renderDocuments);
   navigate(location.hash.slice(1) || "dashboard");
   loadCatalog();
 })();
