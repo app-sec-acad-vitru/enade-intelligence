@@ -1,0 +1,168 @@
+{
+  "schema_version": "1.0.0",
+  "reference_year": 2026,
+  "normative_basis": {
+    "act": "Portaria MEC nº 276, de 27 de março de 2026",
+    "publication": "DOU de 30/03/2026",
+    "official_url": "https://mecnormas.mec.gov.br/pesquisa/detalhar/9174",
+    "provision": "Art. 1º e art. 3º",
+    "rule": "O enquadramento das áreas é feito pelo rótulo CINE Brasil cadastrado no e-MEC, considerando a compatibilidade entre o PPC e as matrizes de referência; o Inep realiza o enquadramento nos termos da Portaria e dos editais específicos."
+  },
+  "modalities": [
+    {
+      "modality": "Enade das Licenciaturas",
+      "assessment_route": "Avaliação teórica via PND + Avaliação da Prática (AP), conforme editais específicos",
+      "areas": [
+        "Artes Visuais",
+        "Biologia",
+        "Ciências Naturais",
+        "Ciências Sociais",
+        "Computação",
+        "Dança",
+        "Educação Física",
+        "Filosofia",
+        "Física",
+        "Geografia",
+        "História",
+        "Letras – Espanhol",
+        "Letras – Inglês",
+        "Letras – Português",
+        "Letras – Português e Espanhol",
+        "Letras – Português e Inglês",
+        "Matemática",
+        "Música",
+        "Pedagogia",
+        "Química",
+        "Teatro"
+      ],
+      "cine_mappings_confirmed_from_portaria": [
+        {
+          "area": "Pedagogia",
+          "cine_code": "0113P01",
+          "cine_label": "Pedagogia"
+        },
+        {
+          "area": "Educação Física",
+          "cine_code": "0114E03",
+          "cine_label": "Educação Física; Formação de professor"
+        },
+        {
+          "area": "Matemática",
+          "cine_code": "0114M01",
+          "cine_label": "Matemática; Formação de professor"
+        },
+        {
+          "area": "Biologia",
+          "cine_code": "0114B01",
+          "cine_label": "Biologia; Formação de professor"
+        },
+        {
+          "area": "História",
+          "cine_code": "0114H01",
+          "cine_label": "História; Formação de professor"
+        },
+        {
+          "area": "Letras – Português",
+          "cine_code": "0115L13",
+          "cine_label": "Letras Português; Formação de professor"
+        },
+        {
+          "area": "Química",
+          "cine_code": "0114Q01",
+          "cine_label": "Química; Formação de professor"
+        },
+        {
+          "area": "Física",
+          "cine_code": "0114F02",
+          "cine_label": "Física; Formação de professor"
+        },
+        {
+          "area": "Geografia",
+          "cine_code": "0114G01",
+          "cine_label": "Geografia; Formação de professor"
+        },
+        {
+          "area": "Letras – Português e Inglês",
+          "cine_code": "0115L15",
+          "cine_label": "Letras Português Inglês; Formação de professor"
+        },
+        {
+          "area": "Letras – Inglês",
+          "cine_code": "0115L04",
+          "cine_label": "Letras Inglês; Formação de professor"
+        },
+        {
+          "area": "Filosofia",
+          "cine_code": "0114F01",
+          "cine_label": "Filosofia; Formação de professor"
+        },
+        {
+          "area": "Ciências Sociais",
+          "cine_code": "0114C03",
+          "cine_label": "Ciências Sociais; Formação de professor"
+        }
+      ],
+      "pending_areas": [
+        "Artes Visuais",
+        "Ciências Naturais",
+        "Computação",
+        "Dança",
+        "Letras – Espanhol",
+        "Letras – Português e Espanhol",
+        "Música",
+        "Teatro"
+      ],
+      "note": "A lista de 21 áreas é reproduzida conforme a relação de áreas do Enade das Licenciaturas 2026. Os oito códigos/rótulos pendentes não serão inferidos por aproximação nominal; completar a transcrição diretamente do quadro integral da Portaria MEC nº 276 e validar contra o e-MEC."
+    },
+    {
+      "modality": "Enade Bacharelados e Cursos Superiores de Tecnologia",
+      "assessment_route": "Avaliação teórica conforme Edital INEP nº 61/2026",
+      "source_url": "https://www.in.gov.br/web/dou/-/edital-n-61-de-14-de-maio-de-2026-705977430",
+      "rule_reference": "Edital INEP nº 61/2026, item 4.1",
+      "note": "Matriz CINE + grau acadêmico já estruturada em assessment_area_rules de data/portfolio-crosswalk.json."
+    },
+    {
+      "modality": "Enamed",
+      "assessment_route": "Avaliação específica da formação médica",
+      "source_url": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enade",
+      "note": "Trilha própria; não misturar com as 18 regras de Bacharelados/CST do Edital INEP nº 61/2026."
+    }
+  ],
+  "governance": {
+    "no_name_only_matching": true,
+    "no_automatic_student_eligibility_from_course_cine": true,
+    "pending_cine_code_means": "Sem enquadramento automático; encaminhar para saneamento e validação no e-MEC",
+    "institutional_validation_fields": [
+      "código da IES",
+      "código e-MEC do curso",
+      "grau acadêmico",
+      "modalidade",
+      "situação do curso",
+      "código e rótulo CINE",
+      "PPC/compatibilidade com matriz",
+      "ato específico da edição"
+    ]
+  },
+  "sources": [
+    {
+      "issuer": "MEC",
+      "act": "Portaria MEC nº 276/2026",
+      "url": "https://mecnormas.mec.gov.br/pesquisa/detalhar/9174"
+    },
+    {
+      "issuer": "INEP",
+      "act": "Edital nº 30/2026 – Avaliação da Prática das Licenciaturas",
+      "url": "https://mecnormas.mec.gov.br/pesquisa/detalhar/9227"
+    },
+    {
+      "issuer": "INEP",
+      "act": "Edital nº 61/2026 – Bacharelados e CST",
+      "url": "https://www.in.gov.br/web/dou/-/edital-n-61-de-14-de-maio-de-2026-705977430"
+    },
+    {
+      "issuer": "INEP",
+      "act": "Página oficial Enade – modalidades",
+      "url": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enade"
+    }
+  ]
+}
