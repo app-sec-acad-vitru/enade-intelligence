@@ -14,6 +14,9 @@
     toggle.querySelector("span").textContent = mobile && expanded ? "✕" : "☰";
   }
   function navigate(key) {
+    const targetLink = links.find(el => el.dataset.page === key);
+    targetLink?.closest(".nav-group")?.setAttribute("open", "");
+
     const page = names[key] ? key : "dashboard";
     pages.forEach(el => el.classList.toggle("active", el.id === "page-" + page));
     links.forEach(el => el.classList.toggle("active", el.dataset.page === page));
