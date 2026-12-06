@@ -65,3 +65,7 @@ body.sidebar-collapsed .sidebar{width:78px;padding-left:12px;padding-right:12px}
 
 /* Painel de impacto institucional por IES, grau e modalidade */
 #impactByIes,#impactByModality{overflow:auto;max-width:100%}.course-mini-table th{white-space:nowrap}.library-toolbar select{max-width:280px}
+
+
+/* Fila de análise e acompanhamento por curso/oferta */
+.course-workflow{margin:14px 0;overflow:hidden}.workflow-summary{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0}.workflow-summary>div{display:grid;gap:4px;padding:10px;background:#f8f6f9;border-radius:7px}.workflow-summary b{font:800 17px Manrope}.workflow-summary small{font-size:8px;line-height:1.4;color:#817987}.workflow-filters{display:flex;gap:9px;margin:12px 0}.workflow-filters input,.workflow-filters select,.workflow-select,.workflow-note{min-height:34px;border:1px solid #e6e0e9;border-radius:6px;background:#fff;padding:6px 8px;font:10px "DM Sans",sans-serif;color:#302638}.workflow-filters input{flex:1;min-width:160px}.workflow-select{min-width:170px}.workflow-note{min-width:180px}.workflow-table{min-width:1450px}.workflow-table td{vertical-align:middle}.course-workflow .panel-head{gap:12px}.course-workflow .panel-head button{white-space:nowrap}@media(max-width:760px){.workflow-summary{grid-template-columns:repeat(2,1fr)}.workflow-filters{flex-direction:column}.course-workflow .panel-head{align-items:flex-start;flex-direction:column}.course-workflow .panel-head button{width:100%}}
