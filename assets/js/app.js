@@ -3,6 +3,16 @@
   const links = [...document.querySelectorAll("[data-page]")];
   const names = {dashboard:"Visão geral",agenda:"Agenda e cronogramas",radar:"Radar regulatório",documentos:"Biblioteca normativa",comparativos:"Comparativo histórico",indicadores:"Indicadores e resultados",governanca:"Governança e processos",administracao:"Administração"};
   const sidebar = document.getElementById("sidebar");
+  const toggle = document.getElementById("menuToggle");
+  const mobileQuery = window.matchMedia("(max-width: 760px)");
+  function updateToggle() {
+    const mobile = mobileQuery.matches;
+    const expanded = mobile ? sidebar.classList.contains("open") : !document.body.classList.contains("sidebar-collapsed");
+    toggle.setAttribute("aria-expanded", String(expanded));
+    toggle.setAttribute("aria-label", mobile ? (expanded ? "Fechar menu" : "Abrir menu") : (expanded ? "Recolher menu" : "Expandir menu"));
+    toggle.title = mobile ? (expanded ? "Fechar navegação" : "Abrir navegação") : (expanded ? "Recolher menu lateral" : "Expandir menu lateral");
+    toggle.querySelector("span").textContent = mobile ? (expanded ? "✕" : "☰") : (expanded ? "☰" : "☰");
+  }
   function navigate(key) {
     const page = names[key] ? key : "dashboard";
     pages.forEach(el => el.classList.toggle("active", el.id === "page-" + page));
@@ -10,6 +20,7 @@
     document.getElementById("crumbName").textContent = names[page];
     document.title = names[page] + " | ENADE Intelligence";
     sidebar.classList.remove("open");
+    updateToggle();
   }
   links.forEach(link => link.addEventListener("click", event => {
     event.preventDefault();
@@ -17,7 +28,15 @@
     history.replaceState(null, "", "#" + key);
     navigate(key);
   }));
-  document.getElementById("menuToggle").addEventListener("click", () => sidebar.classList.toggle("open"));
+  toggle.addEventListener("click", () => {
+    if (mobileQuery.matches) sidebar.classList.toggle("open");
+    else document.body.classList.toggle("sidebar-collapsed");
+    updateToggle();
+  });
+  mobileQuery.addEventListener("change", () => {
+    sidebar.classList.remove("open");
+    updateToggle();
+  });
   window.addEventListener("hashchange", () => navigate(location.hash.slice(1)));
   const now = new Date();
   document.getElementById("today").textContent = new Intl.DateTimeFormat("pt-BR",{day:"2-digit",month:"long",year:"numeric"}).format(now);
