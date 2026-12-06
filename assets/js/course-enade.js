@@ -47,9 +47,20 @@
       row.append(head,bar);target.append(row);
     });
   }
+  function renderImpactTables(){
+    const build=(targetId,groupFn,labelFn)=>{const host=$(targetId);if(!host)return;const groups=new Map();rows.forEach(r=>{const k=groupFn(r);const x=groups.get(k)||{label:labelFn(r),total:0,enquadrado_candidato:0,divergencia_cadastral:0,nao_enquadrado_na_matriz:0};x.total++;x[r.status]=(x[r.status]||0)+1;groups.set(k,x);});const data=[...groups.values()].sort((a,b)=>b.total-a.total);if(!data.length){host.textContent="Sem registros para apresentar.";return;}const table=document.createElement("table");table.className="course-mini-table";const head=document.createElement("thead"),trh=document.createElement("tr");["Unidade / agrupamento","Ativos","Candidatos","Divergências","Sem correspondência"].forEach(v=>{const th=document.createElement("th");th.textContent=v;trh.append(th);});head.append(trh);table.append(head);const body=document.createElement("tbody");data.forEach(x=>{const tr=document.createElement("tr");[x.label,x.total,x.enquadrado_candidato,x.divergencia_cadastral,x.nao_enquadrado_na_matriz].forEach(v=>{const td=document.createElement("td");td.textContent=typeof v==="number"?v.toLocaleString("pt-BR"):v;tr.append(td);});body.append(tr);});table.append(body);host.replaceChildren(table);};
+    build("impactByIes",r=>String(r["CÓDIGO DA IES"]||"Sem código")+"|"+String(r["NOME DA IES"]||"IES não identificada"),r=>String(r["CÓDIGO DA IES"]||"Sem código")+" · "+String(r["NOME DA IES"]||"IES não identificada"));
+    build("impactByModality",r=>norm(r["MODALIDADE"])+"|"+norm(r["GRAU"]),r=>(norm(r["MODALIDADE"])||"Modalidade não informada")+" · "+(norm(r["GRAU"])||"Grau não informado"));
+  }
+  function populateImpactFilters(){
+    const fill=(id,values)=>{const el=$(id);if(!el)return;const selected=el.value;el.innerHTML=el.options[0].outerHTML;[...new Set(values.filter(Boolean))].sort((a,b)=>a.localeCompare(b,"pt-BR")).forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v;el.append(o);});if([...el.options].some(o=>o.value===selected))el.value=selected;};
+    fill("courseIes",rows.map(r=>String(r["CÓDIGO DA IES"]||"")+" · "+String(r["NOME DA IES"]||"IES não identificada")));
+    fill("courseModality",rows.map(r=>norm(r["MODALIDADE"])));
+  }
   function renderDashboard(){
     const panel=$("courseExecutive");if(!panel)return;panel.hidden=false;
     const count=s=>rows.filter(r=>r.status===s).length;
+    renderImpactTables();
     const matched=count("enquadrado_candidato"),issues=count("divergencia_cadastral"),unmatched=count("nao_enquadrado_na_matriz");
     const pct=rows.length?Math.round(matched/rows.length*100):0;
     const kpis=[["Cursos ativos",rows.length],["Enquadrados candidatos",matched],["Divergências cadastrais",issues],["Sem correspondência",unmatched],["Cobertura candidata",pct+"%"]];
@@ -98,8 +109,8 @@
     table.append(body);issueList.append(table);
   }
   function exportFilteredCsv(){
-    const term=$("courseSearch").value.trim().toLocaleLowerCase("pt-BR"),brand=$("courseBrand").value,track=$("courseTrack").value,status=$("courseStatus").value;
-    const filtered=rows.filter(r=>{const hay=[r["MARCA"],r["NOME DA IES"],r["NOME DO CURSO"],r["CÓDIGO DO CURSO"],r["CÓDIGO CINE RÓTULO"],r["CINE RÓTULO"],r.area].join(" ").toLocaleLowerCase("pt-BR");return (!term||hay.includes(term))&&(!brand||r["MARCA"]===brand)&&(!track||r.track===track)&&(!status||r.status===status);});
+    const term=$("courseSearch").value.trim().toLocaleLowerCase("pt-BR"),brand=$("courseBrand").value,track=$("courseTrack").value,status=$("courseStatus").value,ies=$("courseIes")?.value||"",modality=$("courseModality")?.value||"";
+    const filtered=rows.filter(r=>{const hay=[r["MARCA"],r["NOME DA IES"],r["NOME DO CURSO"],r["CÓDIGO DO CURSO"],r["CÓDIGO CINE RÓTULO"],r["CINE RÓTULO"],r.area].join(" ").toLocaleLowerCase("pt-BR");return (!term||hay.includes(term))&&(!brand||r["MARCA"]===brand)&&(!track||r.track===track)&&(!status||r.status===status)&&(!ies||(String(r["CÓDIGO DA IES"]||"")+" · "+String(r["NOME DA IES"]||"IES não identificada"))===ies)&&(!modality||norm(r["MODALIDADE"])===modality);});
     const cols=["MARCA","CÓDIGO DA IES","NOME DA IES","CÓDIGO DO CURSO","NOME DO CURSO","GRAU","MODALIDADE","SITUACAO DO CURSO","CÓDIGO CINE RÓTULO","CINE RÓTULO","track","area","status","note"];
     const quote=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
     const csv="\\uFEFF"+[cols.map(quote).join(";"),...filtered.map(r=>cols.map(c=>quote(r[c])).join(";"))].join("\\r\\n");
@@ -110,7 +121,7 @@
     const brand=$("courseBrand").value, track=$("courseTrack").value, status=$("courseStatus").value;
     const filtered=rows.filter(r=>{
       const hay=[r["MARCA"],r["NOME DA IES"],r["NOME DO CURSO"],r["CÓDIGO DO CURSO"],r["CÓDIGO CINE RÓTULO"],r["CINE RÓTULO"],r.area].join(" ").toLocaleLowerCase("pt-BR");
-      return (!term||hay.includes(term))&&(!brand||r["MARCA"]===brand)&&(!track||r.track===track)&&(!status||r.status===status);
+      return (!term||hay.includes(term))&&(!brand||r["MARCA"]===brand)&&(!track||r.track===track)&&(!status||r.status===status)&&(!ies||(String(r["CÓDIGO DA IES"]||"")+" · "+String(r["NOME DA IES"]||"IES não identificada"))===ies)&&(!modality||norm(r["MODALIDADE"])===modality);
     });
     const totalPages=Math.max(1,Math.ceil(filtered.length/pageSize)); page=Math.min(page,totalPages);
     const visible=filtered.slice((page-1)*pageSize,page*pageSize);
@@ -164,6 +175,6 @@
       page=1;render();
     }catch(e){$("courseResults").textContent="Não foi possível processar a planilha: "+e.message;}
   });
-  $("exportCourseCsv")?.addEventListener("click",exportFilteredCsv);\n  ["courseSearch","courseBrand","courseTrack","courseStatus"].forEach(id=>$(id).addEventListener(id==="courseSearch"?"input":"change",()=>{page=1;render();}));
+  $("exportCourseCsv")?.addEventListener("click",exportFilteredCsv);\n  ["courseSearch","courseBrand","courseTrack","courseIes","courseModality","courseStatus"].forEach(id=>$(id).addEventListener(id==="courseSearch"?"input":"change",()=>{page=1;render();}));
   init();
 })();
