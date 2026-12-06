@@ -31,10 +31,15 @@
     }
   ],
   "matrix_reference": {
-    "id": "doc_portaria_inep_169_2026",
-    "title": "Portaria INEP nº 169/2026 — Tecnologia em Análise e Desenvolvimento de Sistemas",
     "official_index": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/legislacao/enade",
-    "status": "exact_title_match_candidates_only"
+    "matching_method": "Correspondência nominal preliminar entre a oferta exibida no catálogo comercial e a área nominal indicada na portaria específica. Exige confirmação do código e-MEC e do enquadramento CINE Brasil.",
+    "matched_document_ids": [
+      "doc_portaria_inep_155_2026",
+      "doc_portaria_inep_156_2026",
+      "doc_portaria_inep_157_2026",
+      "doc_portaria_inep_169_2026"
+    ],
+    "status": "candidate_matches_pending_regulatory_validation"
   },
   "courses": [
     {
@@ -203,7 +208,7 @@
       "catalog_capture_status": "captured_from_public_catalog",
       "matrix_match_status": "exact_title_match",
       "matrix_document_id": "doc_portaria_inep_169_2026",
-      "matching_rule": "Nome do curso coincide com a área nominal da Portaria INEP nº 169/2026; confirmar enquadramento CINE Brasil e código e-MEC.",
+      "matching_rule": "Nome do curso coincide com a área nominal da portaria específica; confirmar enquadramento CINE Brasil e código e-MEC.",
       "regulatory_validation": "pending_eMEC_and_CINE_crosscheck"
     },
     {
@@ -216,7 +221,7 @@
       "catalog_capture_status": "captured_from_public_catalog",
       "matrix_match_status": "exact_title_match",
       "matrix_document_id": "doc_portaria_inep_169_2026",
-      "matching_rule": "Nome do curso coincide com a área nominal da Portaria INEP nº 169/2026; confirmar enquadramento CINE Brasil e código e-MEC.",
+      "matching_rule": "Nome do curso coincide com a área nominal da portaria específica; confirmar enquadramento CINE Brasil e código e-MEC.",
       "regulatory_validation": "pending_eMEC_and_CINE_crosscheck"
     },
     {
@@ -424,7 +429,7 @@
       "catalog_capture_status": "captured_from_public_catalog",
       "matrix_match_status": "exact_title_match",
       "matrix_document_id": "doc_portaria_inep_169_2026",
-      "matching_rule": "Nome do curso coincide com a área nominal da Portaria INEP nº 169/2026; confirmar enquadramento CINE Brasil e código e-MEC.",
+      "matching_rule": "Nome do curso coincide com a área nominal da portaria específica; confirmar enquadramento CINE Brasil e código e-MEC.",
       "regulatory_validation": "pending_eMEC_and_CINE_crosscheck"
     },
     {
@@ -437,7 +442,7 @@
       "catalog_capture_status": "captured_from_public_catalog",
       "matrix_match_status": "exact_title_match",
       "matrix_document_id": "doc_portaria_inep_169_2026",
-      "matching_rule": "Nome do curso coincide com a área nominal da Portaria INEP nº 169/2026; confirmar enquadramento CINE Brasil e código e-MEC.",
+      "matching_rule": "Nome do curso coincide com a área nominal da portaria específica; confirmar enquadramento CINE Brasil e código e-MEC.",
       "regulatory_validation": "pending_eMEC_and_CINE_crosscheck"
     },
     {
@@ -448,9 +453,9 @@
       "modality": "Presencial",
       "catalog_url": "https://www.unicesumar.edu.br/cursos/graduacao/",
       "catalog_capture_status": "captured_from_public_catalog",
-      "matrix_match_status": "not_mapped_yet",
-      "matrix_document_id": null,
-      "matching_rule": null,
+      "matrix_match_status": "exact_title_match",
+      "matrix_document_id": "doc_portaria_inep_155_2026",
+      "matching_rule": "Nome do curso coincide com a área nominal da portaria específica; confirmar enquadramento CINE Brasil e código e-MEC.",
       "regulatory_validation": "pending_eMEC_and_CINE_crosscheck"
     },
     {
@@ -552,9 +557,9 @@
       "modality": "EAD",
       "catalog_url": "https://www.unicesumar.edu.br/cursos/graduacao/",
       "catalog_capture_status": "captured_from_public_catalog",
-      "matrix_match_status": "not_mapped_yet",
-      "matrix_document_id": null,
-      "matching_rule": null,
+      "matrix_match_status": "exact_title_match",
+      "matrix_document_id": "doc_portaria_inep_157_2026",
+      "matching_rule": "Nome do curso coincide com a área nominal da portaria específica; confirmar enquadramento CINE Brasil e código e-MEC.",
       "regulatory_validation": "pending_eMEC_and_CINE_crosscheck"
     },
     {
@@ -604,9 +609,9 @@
       "modality": "Presencial",
       "catalog_url": "https://www.unicesumar.edu.br/cursos/graduacao/",
       "catalog_capture_status": "captured_from_public_catalog",
-      "matrix_match_status": "not_mapped_yet",
-      "matrix_document_id": null,
-      "matching_rule": null,
+      "matrix_match_status": "exact_title_match",
+      "matrix_document_id": "doc_portaria_inep_156_2026",
+      "matching_rule": "Nome do curso coincide com a área nominal da portaria específica; confirmar enquadramento CINE Brasil e código e-MEC.",
       "regulatory_validation": "pending_eMEC_and_CINE_crosscheck"
     }
   ]
