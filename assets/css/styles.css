@@ -147,3 +147,29 @@ body.sidebar-collapsed .nav-group>summary{justify-content:center;padding-left:0;
 body.sidebar-collapsed .nav-group>summary span{display:none}
 body.sidebar-collapsed .nav-group nav{gap:5px}
 @media(max-width:760px){.sidebar{overflow-y:auto}.sidebar .side-status{margin-top:20px}}
+
+
+/* Comparativo histórico — cadeia documental */
+.compare-kpis{grid-template-columns:repeat(4,minmax(0,1fr));margin:0 0 15px}
+.compare-relations,.compare-documents{margin-bottom:15px;min-width:0}
+.compare-chain{display:grid;gap:10px}
+.compare-chain-row{display:grid;grid-template-columns:minmax(0,1fr) 130px minmax(0,1fr);align-items:stretch;gap:10px}
+.compare-chain-doc{display:grid;align-content:start;gap:7px;padding:13px;border:1px solid #ebe6ed;border-radius:9px;min-width:0;background:#fff}
+.compare-chain-doc.changed{border-color:#ead79b;background:#fffdf6}
+.compare-chain-doc small{font-size:8px;letter-spacing:1px;font-weight:800;color:#8b7b52}
+.compare-chain-doc b{font:700 11px/1.5 Manrope;overflow-wrap:anywhere}
+.compare-chain-doc span{font-size:9px;color:#817987}
+.compare-chain-doc a{font-size:9px;font-weight:700;color:var(--vitru-blue);text-decoration:none}
+.compare-chain-link{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:7px;text-align:center;color:#7a641d}
+.compare-chain-link span{font-size:9px;font-weight:700;background:#fff3c9;border-radius:6px;padding:7px 8px}
+.compare-chain-link b{font-size:19px}
+.compare-toolbar{display:grid;grid-template-columns:minmax(180px,1fr) minmax(180px,.45fr) minmax(160px,.4fr)}
+.compare-toolbar input,.compare-toolbar select{min-width:0;width:100%}
+.compare-provision{font-size:9px;line-height:1.5;color:#655d6b;background:#f8f6f9;padding:9px;border-radius:6px;margin:0 0 9px}
+.compare-related{display:grid;gap:5px;padding:9px 10px;background:#f8f6f9;border-radius:7px;margin-bottom:9px}
+.compare-related b{font-size:9px;color:#544b5c}
+.compare-related span,.compare-no-relation{font-size:9px;line-height:1.5;color:#817987}
+.compare-no-relation{margin:0 0 9px}
+.compare-document .document-actions{align-items:center}
+@media(max-width:900px){.compare-chain-row{grid-template-columns:1fr 95px 1fr}.compare-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.compare-chain-row{grid-template-columns:1fr}.compare-chain-link{flex-direction:row}.compare-chain-link b{transform:rotate(90deg)}.compare-toolbar{grid-template-columns:1fr}.compare-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
