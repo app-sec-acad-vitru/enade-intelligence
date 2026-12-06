@@ -1,7 +1,7 @@
 (() => {
   const pages = [...document.querySelectorAll(".page")];
   const links = [...document.querySelectorAll("[data-page]")];
-  const names = {dashboard:"Visão geral",agenda:"Agenda e cronogramas",radar:"Radar regulatório",documentos:"Biblioteca normativa",comparativos:"Comparativo histórico",indicadores:"Indicadores e resultados",governanca:"Governança e processos",administracao:"Administração"};
+  const names = {dashboard:"Visão geral",agenda:"Agenda e cronogramas",radar:"Radar regulatório",documentos:"Biblioteca normativa",portfolio:"Portfólio e matrizes",comparativos:"Comparativo histórico",indicadores:"Indicadores e resultados",governanca:"Governança e processos",administracao:"Administração"};
   const sidebar = document.getElementById("sidebar");
   const toggle = document.getElementById("menuToggle");
   const mobileQuery = window.matchMedia("(max-width: 760px)");
@@ -131,4 +131,50 @@
   document.getElementById("documentModality")?.addEventListener("change",renderDocuments);
   navigate(location.hash.slice(1) || "dashboard");
   loadCatalog();
+
+  let currentPortfolio = null;
+  function renderPortfolio() {
+    const list=document.getElementById("portfolioList");
+    if(!list || !currentPortfolio) return;
+    const term=(document.getElementById("portfolioSearch")?.value||"").trim().toLocaleLowerCase("pt-BR");
+    const institution=document.getElementById("portfolioInstitution")?.value||"";
+    const match=document.getElementById("portfolioMatch")?.value||"";
+    const courses=currentPortfolio.courses.filter(c=>(!term||c.course_name.toLocaleLowerCase("pt-BR").includes(term))&&(!institution||c.institution===institution)&&(!match||c.matrix_match_status===match));
+    const exact=courses.filter(c=>c.matrix_match_status==="exact_title_match").length;
+    document.getElementById("portfolioCount").textContent=courses.length+" de "+currentPortfolio.courses.length+" ofertas";
+    document.getElementById("portfolioSummary").innerHTML="<div><b>"+courses.length+"</b><small>ofertas na seleção</small></div><div><b>"+exact+"</b><small>correspondências nominais candidatas</small></div><div><b>"+(courses.length-exact)+"</b><small>sem correspondência identificada</small></div>";
+    list.replaceChildren();
+    if(!courses.length){const e=document.createElement("div");e.className="panel empty";e.textContent="Nenhuma oferta encontrada para os filtros selecionados.";list.append(e);return;}
+    courses.forEach(c=>{
+      const card=document.createElement("article");card.className="document-card";
+      const top=document.createElement("div");top.className="document-card-top";
+      const org=document.createElement("span");org.className="document-type";org.textContent=c.institution;
+      const status=document.createElement("span");status.className="document-status";status.textContent=c.matrix_match_status==="exact_title_match"?"Correspondência nominal candidata":"Sem correspondência identificada na amostra";
+      top.append(org,status);
+      const title=document.createElement("h3");title.textContent=c.course_name;
+      const desc=document.createElement("p");desc.className="document-subject";desc.textContent=c.degree_type+" · "+c.modality;
+      const note=document.createElement("p");note.className="portfolio-note";
+      if(c.matrix_match_status==="exact_title_match"){note.textContent="Matriz candidata: Portaria INEP nº 169/2026 — Tecnologia em Análise e Desenvolvimento de Sistemas. Confirmar código e-MEC e enquadramento CINE Brasil.";}
+      else {note.textContent="Não foi identificada correspondência nominal direta entre esta oferta e as matrizes específicas cadastradas nesta amostra. Isso não significa ausência de avaliação ou dispensa do ENADE.";}
+      const actions=document.createElement("div");actions.className="document-actions";
+      const a=document.createElement("a");a.href=c.catalog_url;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Consultar catálogo institucional ↗";actions.append(a);
+      card.append(top,title,desc,note,actions);list.append(card);
+    });
+  }
+  async function loadPortfolio() {
+    try {
+      const response=await fetch("data/portfolio-crosswalk.json",{cache:"no-store"});
+      if(!response.ok) throw new Error("Falha ao carregar cruzamento institucional");
+      currentPortfolio=await response.json();
+      renderPortfolio();
+    } catch(error) {
+      const list=document.getElementById("portfolioList");
+      if(list) list.textContent="Não foi possível carregar o cruzamento institucional.";
+      console.error(error);
+    }
+  }
+  document.getElementById("portfolioSearch")?.addEventListener("input",renderPortfolio);
+  document.getElementById("portfolioInstitution")?.addEventListener("change",renderPortfolio);
+  document.getElementById("portfolioMatch")?.addEventListener("change",renderPortfolio);
+  loadPortfolio();
 })();
