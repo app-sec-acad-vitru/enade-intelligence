@@ -2,14 +2,15 @@
   const fileInput=document.getElementById("courseBaseFile");
   if(!fileInput) return;
   const $=id=>document.getElementById(id);
-  let rules=[], rows=[], page=1;
+  let rules=[], allAreas=[], rows=[], page=1;
   const pageSize=50;
   const norm=v=>String(v??"").trim();
   const key=(degree,cine)=>degree+"|"+cine;
   const degreeAliases={"Bacharelado":"Bacharelado","Licenciatura":"Licenciatura","Tecnológico":"Tecnológico","Tecnologico":"Tecnológico"};
   function makeRules(matrix){
-    const map=new Map(), cineDegrees=new Map();
+    const map=new Map(), cineDegrees=new Map(), areas=[];
     (matrix.tracks||[]).forEach(track=>(track.areas||[]).forEach(area=>{
+      areas.push({track:track.name,area:area.assessment_area,degree:degreeAliases[area.degree_required]||area.degree_required,codes:area.cine_codes||[]});
       const degree=degreeAliases[area.degree_required]||area.degree_required;
       (area.cine_codes||[]).forEach(code=>{
         map.set(key(degree,norm(code)),{track:track.name,area:area.assessment_area,act:area.normative_source,url:area.source_url});
@@ -17,7 +18,7 @@
         cineDegrees.get(norm(code)).add(degree);
       });
     }));
-    return {map,cineDegrees};
+    return {map,cineDegrees,areas};
   }
   function classify(record,ruleSet){
     const degree=degreeAliases[norm(record["GRAU"])]||norm(record["GRAU"]);
@@ -60,6 +61,32 @@
     const groups=tracks.map(name=>{const subset=rows.filter(r=>r.track===name);return {name,total:subset.length,enquadrado_candidato:subset.length};});
     groups.push({name:"Sem correspondência / divergência",total:unmatched+issues,nao_enquadrado_na_matriz:unmatched,divergencia_cadastral:issues});
     addBarList("courseByTrack",groups);
+    const missing=allAreas.filter(a=>!rows.some(r=>r.status==="enquadrado_candidato"&&r.track===a.track&&r.area===a.area));
+    const missingHost=$("courseMissingAreas");missingHost.replaceChildren();
+    if(!missing.length){missingHost.textContent="Todas as áreas da matriz possuem ao menos um registro correspondente na base.";}
+    else{
+      const byTrack={};missing.forEach(a=>(byTrack[a.track]??=[]).push(a));
+      Object.entries(byTrack).forEach(([track,areas])=>{
+        const section=document.createElement("div");section.className="course-missing-group";
+        const heading=document.createElement("b");heading.textContent=track+" · "+areas.length+" área(s)";
+        const list=document.createElement("ul");areas.forEach(a=>{const li=document.createElement("li");li.textContent=a.area+" ("+a.codes.join(", ")+")";list.append(li);});
+        section.append(heading,list);missingHost.append(section);
+      });
+    }
+    const unmapped=rows.filter(r=>r.status==="nao_enquadrado_na_matriz");
+    const cineCounts=new Map();
+    unmapped.forEach(r=>{const code=norm(r["CÓDIGO CINE RÓTULO"])||"Sem código";const label=norm(r["CINE RÓTULO"])||"Rótulo ausente";const k=code+"|"+label;const item=cineCounts.get(k)||{code,label,count:0,degrees:new Set()};item.count++;item.degrees.add(norm(r["GRAU"]));cineCounts.set(k,item);});
+    const topCine=[...cineCounts.values()].sort((a,b)=>b.count-a.count).slice(0,12);
+    const cineHost=$("courseUnmappedCine");cineHost.replaceChildren();
+    if(!topCine.length){cineHost.textContent="Não há registros CINE fora das regras estruturadas.";}
+    else{
+      const table=document.createElement("table");table.className="course-mini-table";
+      const thead=document.createElement("thead"),trh=document.createElement("tr");
+      ["Código CINE","Rótulo","Grau","Registros"].forEach(t=>{const th=document.createElement("th");th.textContent=t;trh.append(th);});thead.append(trh);table.append(thead);
+      const tbody=document.createElement("tbody");
+      topCine.forEach(item=>{const tr=document.createElement("tr");[item.code,item.label,[...item.degrees].join(", "),item.count.toLocaleString("pt-BR")].forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.append(td);});tbody.append(tr);});
+      table.append(tbody);cineHost.append(table);
+    }
     const issueRows=rows.filter(r=>r.status==="divergencia_cadastral");
     $("courseIssueCount").textContent=issueRows.length.toLocaleString("pt-BR");
     const issueList=$("courseIssueList");issueList.replaceChildren();
@@ -121,7 +148,7 @@
     nav.append(info,prev,next);list.append(nav);
   }
   async function init(){
-    try{const res=await fetch("data/course-enade-matrix-2026.json",{cache:"no-store"});if(!res.ok)throw new Error("Matriz não encontrada");const matrix=await res.json();rules=makeRules(matrix);}
+    try{const res=await fetch("data/course-enade-matrix-2026.json",{cache:"no-store"});if(!res.ok)throw new Error("Matriz não encontrada");const matrix=await res.json();const built=makeRules(matrix);rules=built;allAreas=built.areas;}
     catch(e){$("courseResults").textContent="Não foi possível carregar a matriz oficial de enquadramento.";console.error(e);}
   }
   fileInput.addEventListener("change",async()=>{
