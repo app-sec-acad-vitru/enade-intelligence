@@ -147,7 +147,8 @@
     const totalPages=Math.max(1,Math.ceil(filtered.length/pageSize)); page=Math.min(page,totalPages);
     const visible=filtered.slice((page-1)*pageSize,page*pageSize);
     $("courseBaseCount").textContent=rows.length+" cursos ativos";
-    renderDashboard();\n    $("courseSummary").replaceChildren();
+    renderDashboard();
+    $("courseSummary").replaceChildren();
     const stats=[
       [rows.length,"Registros ativos"],
       [rows.filter(r=>r.status==="enquadrado_candidato").length,"Enquadrados candidatos"],
