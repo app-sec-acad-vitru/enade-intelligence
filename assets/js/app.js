@@ -50,6 +50,7 @@
   };
   const statusLabels = {
     vigente:"Vigente (cadastro)",
+    convertida_na_lei_15_527_2026:"Convertida na Lei nº 15.527/2026",
     vigente_conforme_mec_normas:"Vigente conforme MEC Normas",
     retificado_em_2026_06_12:"Retificado em 12/06/2026",
     retificado_em_2026_08_28_e_2026_10_01:"Retificações identificadas",
