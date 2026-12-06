@@ -198,3 +198,30 @@ body.sidebar-collapsed .nav-group nav{gap:5px}
 .agenda-event-main>a:hover{text-decoration:underline}
 @media(max-width:850px){.agenda-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.agenda-toolbar{grid-template-columns:1fr 1fr}.agenda-toolbar input{grid-column:1/-1}}
 @media(max-width:560px){.agenda-toolbar{grid-template-columns:1fr}.agenda-toolbar input{grid-column:auto}.agenda-event{grid-template-columns:58px minmax(0,1fr);gap:9px;padding:10px}.agenda-date b{font-size:16px}}
+
+
+/* Radar regulatório */
+.radar-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 15px}
+.radar-summary-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:14px;margin-bottom:15px}
+.radar-summary-grid>.panel{min-width:0}
+.radar-nature-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 2px;border-bottom:1px solid #eeeaf0}
+.radar-nature-row:last-child{border-bottom:0}
+.radar-nature-row span{font-size:10px;color:#5f5665}.radar-nature-row b{font:800 15px Manrope;color:#302638}
+.radar-source-check{padding:11px 0;border-bottom:1px solid #eeeaf0}
+.radar-source-check:last-child{border-bottom:0}
+.radar-source-check>div{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.radar-source-check b{font-size:10px;color:#302638}.radar-source-check span,.radar-source-check small{font-size:8px;color:#8a818f}
+.radar-source-check p{font-size:9px;line-height:1.55;color:#6d6472;margin:7px 0}
+.radar-source-check a{display:inline-block;font-size:9px;font-weight:700;color:var(--vitru-blue);text-decoration:none;margin-top:5px}
+.radar-documents{min-width:0}
+.radar-toolbar{display:grid;grid-template-columns:minmax(190px,1fr) repeat(4,minmax(145px,.55fr));gap:8px;margin-bottom:14px}
+.radar-toolbar input,.radar-toolbar select{width:100%;min-width:0}
+.radar-document{min-width:0}
+.radar-status{font-size:8px;font-weight:700;padding:4px 8px;border-radius:20px;background:#f0edf2;color:#6d6372}
+.radar-status.pending{background:#fff0d9;color:#89530c}
+.radar-status.related{background:#e9f3fa;color:#205c7a}
+.radar-status.catalogued{background:#edf3ed;color:#456a4c}
+.radar-document-detail{display:grid;gap:5px;padding:9px 10px;border-radius:7px;background:#f8f6f9;margin:0 0 9px}
+.radar-document-detail span{font-size:9px;line-height:1.5;color:#716978;overflow-wrap:anywhere}
+@media(max-width:1000px){.radar-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.radar-summary-grid{grid-template-columns:1fr}.radar-toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}.radar-toolbar input{grid-column:1/-1}}
+@media(max-width:600px){.radar-toolbar{grid-template-columns:1fr}.radar-toolbar input{grid-column:auto}}
