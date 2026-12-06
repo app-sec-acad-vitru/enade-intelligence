@@ -144,6 +144,15 @@
       "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15527.htm",
       "priority": "critical",
       "status": "active"
+    },
+    {
+      "id": "inep_enade_area_diretrizes",
+      "institution": "INEP",
+      "name": "Legislação ENADE — diretrizes por área e curso",
+      "source_type": "official_legislation_index",
+      "url": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/legislacao/enade",
+      "priority": "critical",
+      "status": "active"
     }
   ],
   "editions": [
@@ -637,6 +646,431 @@
         "doc_republicacao_edital49_2026"
       ],
       "provision_reference": "Arts. 1º a 16; especialmente arts. 2º a 7º e 14 a 16. A compatibilização com os editais de 2026 exige análise técnica específica."
+    },
+    {
+      "id": "doc_portaria_inep_149_2026",
+      "title": "Portaria INEP nº 149, de 13 de abril de 2026 — Licenciatura em Teatro",
+      "document_type": "Portaria INEP",
+      "issuer": "INEP",
+      "issue_date": "2026-04-13",
+      "publication_date": null,
+      "subject": "Matriz de Referência do componente específico de Licenciatura em Teatro.",
+      "nature": "obrigacao_normativa",
+      "status": "texto_disponivel_no_mec_normas",
+      "modality_ids": [
+        "enade_licenciaturas_teorica_pnd"
+      ],
+      "official_url": "https://mecnormas.mec.gov.br/pesquisa/detalhar/9628",
+      "source_index_url": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/legislacao/enade",
+      "provision_reference": "Art. 1º e demais dispositivos do ato. Extração integral e validação de aderência ao portfólio institucional pendentes."
+    },
+    {
+      "id": "doc_portaria_inep_150_2026",
+      "title": "Portaria INEP nº 150, de 13 de abril de 2026 — Licenciatura em Dança",
+      "document_type": "Portaria INEP",
+      "issuer": "INEP",
+      "issue_date": "2026-04-13",
+      "publication_date": null,
+      "subject": "Matriz de Referência do componente específico de Licenciatura em Dança.",
+      "nature": "obrigacao_normativa",
+      "status": "texto_disponivel_no_mec_normas",
+      "modality_ids": [
+        "enade_licenciaturas_teorica_pnd"
+      ],
+      "official_url": "https://mecnormas.mec.gov.br/pesquisa/detalhar/9629",
+      "source_index_url": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/legislacao/enade",
+      "provision_reference": "Art. 1º e demais dispositivos do ato. Extração integral e validação de aderência ao portfólio institucional pendentes."
+    },
+    {
+      "id": "doc_portaria_inep_151_2026",
+      "title": "Portaria INEP nº 151, de 13 de abril de 2026 — Licenciatura em Ciências da Natureza",
+      "document_type": "Portaria INEP",
+      "issuer": "INEP",
+      "issue_date": "2026-04-13",
+      "publication_date": null,
+      "subject": "Matriz de Referência do componente específico de Licenciatura em Ciências da Natureza.",
+      "nature": "obrigacao_normativa",
+      "status": "texto_disponivel_no_mec_normas",
+      "modality_ids": [
+        "enade_licenciaturas_teorica_pnd"
+      ],
+      "official_url": "https://mecnormas.mec.gov.br/pesquisa/detalhar/9630",
+      "source_index_url": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/legislacao/enade",
+      "provision_reference": "Art. 1º e demais dispositivos do ato. Extração integral e validação de aderência ao portfólio institucional pendentes."
+    },
+    {
+      "id": "doc_portaria_inep_152_2026",
+      "title": "Portaria INEP nº 152, de 13 de abril de 2026 — Licenciatura em Letras Espanhol",
+      "document_type": "Portaria INEP",
+      "issuer": "INEP",
+      "issue_date": "2026-04-13",
+      "publication_date": null,
+      "subject": "Matriz de Referência do componente específico de Licenciatura em Letras Espanhol.",
+      "nature": "obrigacao_normativa",
+      "status": "listado_no_portal_inep_texto_integral_pendente",
+      "modality_ids": [
+        "enade_licenciaturas_teorica_pnd"
+      ],
+      "official_url": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/legislacao/enade",
+      "source_index_url": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/legislacao/enade",
+      "provision_reference": "Art. 1º e demais dispositivos do ato. Extração integral e validação de aderência ao portfólio institucional pendentes."
+    },
+    {
+      "id": "doc_portaria_inep_153_2026",
+      "title": "Portaria INEP nº 153, de 13 de abril de 2026 — Licenciatura em Letras Português-Espanhol",
+      "document_type": "Portaria INEP",
+      "issuer": "INEP",
+      "issue_date": "2026-04-13",
+      "publication_date": null,
+      "subject": "Matriz de Referência do componente específico de Licenciatura em Letras Português-Espanhol.",
+      "nature": "obrigacao_normativa",
+      "status": "listado_no_portal_inep_texto_integral_pendente",
+      "modality_ids": [
+        "enade_licenciaturas_teorica_pnd"
+      ],
+      "official_url": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/legislacao/enade",
+      "source_index_url": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/legislacao/enade",
+      "provision_reference": "Art. 1º e demais dispositivos do ato. Extração integral e validação de aderência ao portfólio institucional pendentes."
+    },
+    {
+      "id": "doc_portaria_inep_154_2026",
+      "title": "Portaria INEP nº 154, de 14 de abril de 2026 — Formação Geral",
+      "document_type": "Portaria INEP",
+      "issuer": "INEP",
+      "issue_date": "2026-04-14",
+      "publication_date": null,
+      "subject": "Diretrizes de prova do componente de Formação Geral.",
+      "nature": "obrigacao_normativa",
+      "status": "listado_no_portal_inep_texto_integral_pendente",
+      "modality_ids": [
+        "enade_bacharelado_cst"
+      ],
+      "official_url": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/legislacao/enade",
+      "source_index_url": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/legislacao/enade",
+      "provision_reference": "Art. 1º e demais dispositivos do ato. Extração integral e validação de aderência ao portfólio institucional pendentes."
+    },
+    {
+      "id": "doc_portaria_inep_155_2026",
+      "title": "Portaria INEP nº 155, de 14 de abril de 2026 — Bacharelado em Arquitetura e Urbanismo",
+      "document_type": "Portaria INEP",
+      "issuer": "INEP",
+      "issue_date": "2026-04-14",
+      "publication_date": null,
+      "subject": "Diretrizes de prova do componente específico da área de Bacharelado em Arquitetura e Urbanismo.",
+      "nature": "obrigacao_normativa",
+      "status": "listado_no_portal_inep_texto_integral_pendente",
+      "modality_ids": [
+        "enade_bacharelado_cst"
+      ],
+      "official_url": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/legislacao/enade",
+      "source_index_url": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/legislacao/enade",
+      "provision_reference": "Art. 1º e demais dispositivos do ato. Extração integral e validação de aderência ao portfólio institucional pendentes."
+    },
+    {
+      "id": "doc_portaria_inep_156_2026",
+      "title": "Portaria INEP nº 156, de 14 de abril de 2026 — Bacharelado em Ciências Biológicas",
+      "document_type": "Portaria INEP",
+      "issuer": "INEP",
+      "issue_date": "2026-04-14",
+      "publication_date": null,
+      "subject": "Diretrizes de prova do componente específico da área de Bacharelado em Ciências Biológicas.",
+      "nature": "obrigacao_normativa",
+      "status": "listado_no_portal_inep_texto_integral_pendente",
+      "modality_ids": [
+        "enade_bacharelado_cst"
+      ],
+      "official_url": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/legislacao/enade",
+      "source_index_url": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/legislacao/enade",
+      "provision_reference": "Art. 1º e demais dispositivos do ato. Extração integral e validação de aderência ao portfólio institucional pendentes."
+    },
+    {
+      "id": "doc_portaria_inep_157_2026",
+      "title": "Portaria INEP nº 157, de 14 de abril de 2026 — Bacharelado em Ciência da Computação",
+      "document_type": "Portaria INEP",
+      "issuer": "INEP",
+      "issue_date": "2026-04-14",
+      "publication_date": null,
+      "subject": "Diretrizes de prova do componente específico da área de Bacharelado em Ciência da Computação.",
+      "nature": "obrigacao_normativa",
+      "status": "texto_disponivel_no_mec_normas",
+      "modality_ids": [
+        "enade_bacharelado_cst"
+      ],
+      "official_url": "https://mecnormas.mec.gov.br/pesquisa/detalhar/9766",
+      "source_index_url": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/legislacao/enade",
+      "provision_reference": "Art. 1º e demais dispositivos do ato. Extração integral e validação de aderência ao portfólio institucional pendentes."
+    },
+    {
+      "id": "doc_portaria_inep_158_2026",
+      "title": "Portaria INEP nº 158, de 14 de abril de 2026 — Bacharelado em Engenharia Ambiental",
+      "document_type": "Portaria INEP",
+      "issuer": "INEP",
+      "issue_date": "2026-04-14",
+      "publication_date": null,
+      "subject": "Diretrizes de prova do componente específico da área de Bacharelado em Engenharia Ambiental.",
+      "nature": "obrigacao_normativa",
+      "status": "listado_no_portal_inep_texto_integral_pendente",
+      "modality_ids": [
+        "enade_bacharelado_cst"
+      ],
+      "official_url": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/legislacao/enade",
+      "source_index_url": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/legislacao/enade",
+      "provision_reference": "Art. 1º e demais dispositivos do ato. Extração integral e validação de aderência ao portfólio institucional pendentes."
+    },
+    {
+      "id": "doc_portaria_inep_159_2026",
+      "title": "Portaria INEP nº 159, de 14 de abril de 2026 — Bacharelado em Engenharia Civil",
+      "document_type": "Portaria INEP",
+      "issuer": "INEP",
+      "issue_date": "2026-04-14",
+      "publication_date": null,
+      "subject": "Diretrizes de prova e componentes específicos da área de Bacharelado em Engenharia Civil.",
+      "nature": "obrigacao_normativa",
+      "status": "texto_disponivel_no_mec_normas",
+      "modality_ids": [
+        "enade_bacharelado_cst"
+      ],
+      "official_url": "https://mecnormas.mec.gov.br/pesquisa/detalhar/9763",
+      "source_index_url": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/legislacao/enade",
+      "provision_reference": "Art. 1º e demais dispositivos do ato. Extração integral e validação de aderência ao portfólio institucional pendentes."
+    },
+    {
+      "id": "doc_portaria_inep_160_2026",
+      "title": "Portaria INEP nº 160, de 14 de abril de 2026 — Bacharelado em Engenharia de Alimentos",
+      "document_type": "Portaria INEP",
+      "issuer": "INEP",
+      "issue_date": "2026-04-14",
+      "publication_date": null,
+      "subject": "Diretrizes de prova do componente específico da área de Bacharelado em Engenharia de Alimentos.",
+      "nature": "obrigacao_normativa",
+      "status": "listado_no_portal_inep_texto_integral_pendente",
+      "modality_ids": [
+        "enade_bacharelado_cst"
+      ],
+      "official_url": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/legislacao/enade",
+      "source_index_url": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/legislacao/enade",
+      "provision_reference": "Art. 1º e demais dispositivos do ato. Extração integral e validação de aderência ao portfólio institucional pendentes."
+    },
+    {
+      "id": "doc_portaria_inep_161_2026",
+      "title": "Portaria INEP nº 161, de 14 de abril de 2026 — Bacharelado em Engenharia de Computação",
+      "document_type": "Portaria INEP",
+      "issuer": "INEP",
+      "issue_date": "2026-04-14",
+      "publication_date": null,
+      "subject": "Diretrizes de prova do componente específico da área de Bacharelado em Engenharia de Computação.",
+      "nature": "obrigacao_normativa",
+      "status": "listado_no_portal_inep_texto_integral_pendente",
+      "modality_ids": [
+        "enade_bacharelado_cst"
+      ],
+      "official_url": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/legislacao/enade",
+      "source_index_url": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/legislacao/enade",
+      "provision_reference": "Art. 1º e demais dispositivos do ato. Extração integral e validação de aderência ao portfólio institucional pendentes."
+    },
+    {
+      "id": "doc_portaria_inep_162_2026",
+      "title": "Portaria INEP nº 162, de 14 de abril de 2026 — Bacharelado em Engenharia de Controle e Automação",
+      "document_type": "Portaria INEP",
+      "issuer": "INEP",
+      "issue_date": "2026-04-14",
+      "publication_date": null,
+      "subject": "Diretrizes de prova do componente específico da área de Bacharelado em Engenharia de Controle e Automação.",
+      "nature": "obrigacao_normativa",
+      "status": "listado_no_portal_inep_texto_integral_pendente",
+      "modality_ids": [
+        "enade_bacharelado_cst"
+      ],
+      "official_url": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/legislacao/enade",
+      "source_index_url": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/legislacao/enade",
+      "provision_reference": "Art. 1º e demais dispositivos do ato. Extração integral e validação de aderência ao portfólio institucional pendentes."
+    },
+    {
+      "id": "doc_portaria_inep_163_2026",
+      "title": "Portaria INEP nº 163, de 14 de abril de 2026 — Bacharelado em Engenharia de Produção",
+      "document_type": "Portaria INEP",
+      "issuer": "INEP",
+      "issue_date": "2026-04-14",
+      "publication_date": null,
+      "subject": "Diretrizes de prova do componente específico da área de Bacharelado em Engenharia de Produção.",
+      "nature": "obrigacao_normativa",
+      "status": "listado_no_portal_inep_texto_integral_pendente",
+      "modality_ids": [
+        "enade_bacharelado_cst"
+      ],
+      "official_url": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/legislacao/enade",
+      "source_index_url": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/legislacao/enade",
+      "provision_reference": "Art. 1º e demais dispositivos do ato. Extração integral e validação de aderência ao portfólio institucional pendentes."
+    },
+    {
+      "id": "doc_portaria_inep_164_2026",
+      "title": "Portaria INEP nº 164, de 14 de abril de 2026 — Bacharelado em Engenharia Elétrica",
+      "document_type": "Portaria INEP",
+      "issuer": "INEP",
+      "issue_date": "2026-04-14",
+      "publication_date": null,
+      "subject": "Diretrizes de prova do componente específico da área de Bacharelado em Engenharia Elétrica.",
+      "nature": "obrigacao_normativa",
+      "status": "listado_no_portal_inep_texto_integral_pendente",
+      "modality_ids": [
+        "enade_bacharelado_cst"
+      ],
+      "official_url": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/legislacao/enade",
+      "source_index_url": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/legislacao/enade",
+      "provision_reference": "Art. 1º e demais dispositivos do ato. Extração integral e validação de aderência ao portfólio institucional pendentes."
+    },
+    {
+      "id": "doc_portaria_inep_165_2026",
+      "title": "Portaria INEP nº 165, de 14 de abril de 2026 — Bacharelado em Engenharia Mecânica",
+      "document_type": "Portaria INEP",
+      "issuer": "INEP",
+      "issue_date": "2026-04-14",
+      "publication_date": null,
+      "subject": "Diretrizes de prova do componente específico da área de Bacharelado em Engenharia Mecânica.",
+      "nature": "obrigacao_normativa",
+      "status": "listado_no_portal_inep_texto_integral_pendente",
+      "modality_ids": [
+        "enade_bacharelado_cst"
+      ],
+      "official_url": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/legislacao/enade",
+      "source_index_url": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/legislacao/enade",
+      "provision_reference": "Art. 1º e demais dispositivos do ato. Extração integral e validação de aderência ao portfólio institucional pendentes."
+    },
+    {
+      "id": "doc_portaria_inep_166_2026",
+      "title": "Portaria INEP nº 166, de 14 de abril de 2026 — Bacharelado em Engenharia Química",
+      "document_type": "Portaria INEP",
+      "issuer": "INEP",
+      "issue_date": "2026-04-14",
+      "publication_date": null,
+      "subject": "Diretrizes de prova do componente específico da área de Bacharelado em Engenharia Química.",
+      "nature": "obrigacao_normativa",
+      "status": "listado_no_portal_inep_texto_integral_pendente",
+      "modality_ids": [
+        "enade_bacharelado_cst"
+      ],
+      "official_url": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/legislacao/enade",
+      "source_index_url": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/legislacao/enade",
+      "provision_reference": "Art. 1º e demais dispositivos do ato. Extração integral e validação de aderência ao portfólio institucional pendentes."
+    },
+    {
+      "id": "doc_portaria_inep_167_2026",
+      "title": "Portaria INEP nº 167, de 14 de abril de 2026 — Bacharelado em Química",
+      "document_type": "Portaria INEP",
+      "issuer": "INEP",
+      "issue_date": "2026-04-14",
+      "publication_date": null,
+      "subject": "Diretrizes de prova do componente específico da área de Bacharelado em Química.",
+      "nature": "obrigacao_normativa",
+      "status": "listado_no_portal_inep_texto_integral_pendente",
+      "modality_ids": [
+        "enade_bacharelado_cst"
+      ],
+      "official_url": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/legislacao/enade",
+      "source_index_url": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/legislacao/enade",
+      "provision_reference": "Art. 1º e demais dispositivos do ato. Extração integral e validação de aderência ao portfólio institucional pendentes."
+    },
+    {
+      "id": "doc_portaria_inep_168_2026",
+      "title": "Portaria INEP nº 168, de 14 de abril de 2026 — Bacharelado em Sistemas de Informação",
+      "document_type": "Portaria INEP",
+      "issuer": "INEP",
+      "issue_date": "2026-04-14",
+      "publication_date": null,
+      "subject": "Diretrizes de prova do componente específico da área de Bacharelado em Sistemas de Informação.",
+      "nature": "obrigacao_normativa",
+      "status": "listado_no_portal_inep_texto_integral_pendente",
+      "modality_ids": [
+        "enade_bacharelado_cst"
+      ],
+      "official_url": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/legislacao/enade",
+      "source_index_url": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/legislacao/enade",
+      "provision_reference": "Art. 1º e demais dispositivos do ato. Extração integral e validação de aderência ao portfólio institucional pendentes."
+    },
+    {
+      "id": "doc_portaria_inep_169_2026",
+      "title": "Portaria INEP nº 169, de 14 de abril de 2026 — Tecnologia em Análise e Desenvolvimento de Sistemas",
+      "document_type": "Portaria INEP",
+      "issuer": "INEP",
+      "issue_date": "2026-04-14",
+      "publication_date": null,
+      "subject": "Diretrizes de prova do componente específico da área de Tecnologia em Análise e Desenvolvimento de Sistemas.",
+      "nature": "obrigacao_normativa",
+      "status": "listado_no_portal_inep_texto_integral_pendente",
+      "modality_ids": [
+        "enade_bacharelado_cst"
+      ],
+      "official_url": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/legislacao/enade",
+      "source_index_url": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/legislacao/enade",
+      "provision_reference": "Art. 1º e demais dispositivos do ato. Extração integral e validação de aderência ao portfólio institucional pendentes."
+    },
+    {
+      "id": "doc_portaria_inep_170_2026",
+      "title": "Portaria INEP nº 170, de 14 de abril de 2026 — Tecnologia em Gestão Ambiental",
+      "document_type": "Portaria INEP",
+      "issuer": "INEP",
+      "issue_date": "2026-04-14",
+      "publication_date": null,
+      "subject": "Diretrizes de prova do componente específico da área de Tecnologia em Gestão Ambiental.",
+      "nature": "obrigacao_normativa",
+      "status": "listado_no_portal_inep_texto_integral_pendente",
+      "modality_ids": [
+        "enade_bacharelado_cst"
+      ],
+      "official_url": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/legislacao/enade",
+      "source_index_url": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/legislacao/enade",
+      "provision_reference": "Art. 1º e demais dispositivos do ato. Extração integral e validação de aderência ao portfólio institucional pendentes."
+    },
+    {
+      "id": "doc_portaria_inep_171_2026",
+      "title": "Portaria INEP nº 171, de 14 de abril de 2026 — Tecnologia em Gestão da Tecnologia da Informação",
+      "document_type": "Portaria INEP",
+      "issuer": "INEP",
+      "issue_date": "2026-04-14",
+      "publication_date": null,
+      "subject": "Diretrizes de prova do componente específico da área de Tecnologia em Gestão da Tecnologia da Informação.",
+      "nature": "obrigacao_normativa",
+      "status": "listado_no_portal_inep_texto_integral_pendente",
+      "modality_ids": [
+        "enade_bacharelado_cst"
+      ],
+      "official_url": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/legislacao/enade",
+      "source_index_url": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/legislacao/enade",
+      "provision_reference": "Art. 1º e demais dispositivos do ato. Extração integral e validação de aderência ao portfólio institucional pendentes."
+    },
+    {
+      "id": "doc_portaria_inep_172_2026",
+      "title": "Portaria INEP nº 172, de 14 de abril de 2026 — Tecnologia em Redes de Computadores",
+      "document_type": "Portaria INEP",
+      "issuer": "INEP",
+      "issue_date": "2026-04-14",
+      "publication_date": null,
+      "subject": "Diretrizes de prova do componente específico da área de Tecnologia em Redes de Computadores.",
+      "nature": "obrigacao_normativa",
+      "status": "listado_no_portal_inep_texto_integral_pendente",
+      "modality_ids": [
+        "enade_bacharelado_cst"
+      ],
+      "official_url": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/legislacao/enade",
+      "source_index_url": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/legislacao/enade",
+      "provision_reference": "Art. 1º e demais dispositivos do ato. Extração integral e validação de aderência ao portfólio institucional pendentes."
+    },
+    {
+      "id": "doc_portaria_inep_195_2026",
+      "title": "Portaria INEP nº 195, de 27 de abril de 2026 — Bacharelado em Engenharia de Alimentos",
+      "document_type": "Portaria INEP",
+      "issuer": "INEP",
+      "issue_date": "2026-04-27",
+      "publication_date": null,
+      "subject": "Diretrizes de prova do componente específico da área de Bacharelado em Engenharia de Alimentos.",
+      "nature": "obrigacao_normativa",
+      "status": "listado_no_portal_inep_texto_integral_pendente",
+      "modality_ids": [
+        "enade_bacharelado_cst"
+      ],
+      "official_url": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/legislacao/enade",
+      "source_index_url": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/legislacao/enade",
+      "provision_reference": "Art. 1º e demais dispositivos do ato. Extração integral e validação de aderência ao portfólio institucional pendentes."
     }
   ],
   "document_relations": [
@@ -679,6 +1113,14 @@
       "from": "doc_mp1370_2026",
       "to": "doc_lei15527_2026",
       "relation": "convertida_em"
+    }
+  ],
+  "source_checks": [
+    {
+      "source_id": "inep_enade_area_diretrizes",
+      "checked_at": "2026-12-06",
+      "finding": "Portal do INEP lista Portarias INEP nº 149 a 172/2026 com matrizes/diretrizes de áreas específicas, além da Portaria nº 195/2026. A vinculação a cada curso da IES depende de cruzamento com o cadastro institucional.",
+      "editorial_status": "capturado_aguardando_revisao"
     }
   ]
 }
