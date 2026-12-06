@@ -62,7 +62,7 @@
           "cine_label": "História; Formação de professor"
         },
         {
-          "area": "Letras – Português",
+          "area": "Letras Português",
           "cine_code": "0115L13",
           "cine_label": "Letras Português; Formação de professor"
         },
@@ -82,12 +82,12 @@
           "cine_label": "Geografia; Formação de professor"
         },
         {
-          "area": "Letras – Português e Inglês",
+          "area": "Letras Português Inglês",
           "cine_code": "0115L15",
           "cine_label": "Letras Português Inglês; Formação de professor"
         },
         {
-          "area": "Letras – Inglês",
+          "area": "Letras Inglês",
           "cine_code": "0115L04",
           "cine_label": "Letras Inglês; Formação de professor"
         },
@@ -100,19 +100,64 @@
           "area": "Ciências Sociais",
           "cine_code": "0114C03",
           "cine_label": "Ciências Sociais; Formação de professor"
+        },
+        {
+          "area": "Música",
+          "cine_code": "0114M02",
+          "cine_label": "Música; Formação de professor"
+        },
+        {
+          "area": "Artes Visuais",
+          "cine_code": "0114A02",
+          "cine_label": "Artes Visuais; Formação de professor"
+        },
+        {
+          "area": "Letras Português Espanhol",
+          "cine_code": "0115L12",
+          "cine_label": "Letras Português Espanhol; Formação de professor"
+        },
+        {
+          "area": "Letras Espanhol",
+          "cine_code": "0115L02",
+          "cine_label": "Letras Espanhol; Formação de professor"
+        },
+        {
+          "area": "Computação",
+          "cine_code": "0114C05",
+          "cine_label": "Computação; Formação de professor"
+        },
+        {
+          "area": "Ciências Naturais",
+          "cine_code": "0114C02",
+          "cine_label": "Ciências Naturais; Formação de professor"
+        },
+        {
+          "area": "Teatro",
+          "cine_code": "0114T01",
+          "cine_label": "Teatro; Formação de professor"
+        },
+        {
+          "area": "Dança",
+          "cine_code": "0114D01",
+          "cine_label": "Dança; Formação de professor"
         }
       ],
-      "pending_areas": [
-        "Artes Visuais",
-        "Ciências Naturais",
-        "Computação",
-        "Dança",
-        "Letras – Espanhol",
-        "Letras – Português e Espanhol",
-        "Música",
-        "Teatro"
-      ],
-      "note": "A lista de 21 áreas é reproduzida conforme a relação de áreas do Enade das Licenciaturas 2026. Os oito códigos/rótulos pendentes não serão inferidos por aproximação nominal; completar a transcrição diretamente do quadro integral da Portaria MEC nº 276 e validar contra o e-MEC."
+      "pending_areas": [],
+      "note": "As 21 áreas e respectivos códigos/rótulos CINE foram transcritos do quadro do art. 1º da Portaria MEC nº 276/2026. O cruzamento institucional considera correspondência do código CINE e grau Licenciatura; não comprova habilitação individual nem substitui a validação de PPC e do edital específico.",
+      "source_url": "https://mecnormas.mec.gov.br/pesquisa/detalhar/9174",
+      "source_provision": "Art. 1º, tabela Enade das Licenciaturas",
+      "institutional_crosscheck": {
+        "source_file": "0. Base.e-MEC.xlsx",
+        "active_licensure_offers": 57,
+        "matched_offers_by_cine_and_degree": 48,
+        "active_licensure_offers_not_mapped_to_the_21_codes": 9,
+        "areas_with_matches": 19,
+        "areas_without_matching_active_offer": [
+          "Letras Português Espanhol",
+          "Ciências Naturais"
+        ],
+        "caveat": "Correspondência cadastral de código CINE + grau acadêmico. Não é decisão de elegibilidade de estudantes."
+      }
     },
     {
       "modality": "Enade Bacharelados e Cursos Superiores de Tecnologia",
