@@ -243,5 +243,403 @@
       "source_id": "inep_enamed_legislacao",
       "source_url": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/legislacao/enamed"
     }
+  ],
+  "documents": [
+    {
+      "id": "doc_l10861_2004",
+      "title": "Lei nº 10.861, de 14 de abril de 2004",
+      "document_type": "Lei",
+      "issuer": "Presidência da República",
+      "issue_date": "2004-04-14",
+      "publication_date": null,
+      "subject": "Institui o SINAES e estabelece bases legais da avaliação da educação superior.",
+      "nature": "obrigacao_normativa",
+      "status": "referencia_estrutural",
+      "modality_ids": [
+        "enade_bacharelado_cst",
+        "enade_licenciaturas_teorica_pnd",
+        "enade_licenciaturas_pratica",
+        "enamed_medicina"
+      ],
+      "official_url": "https://www.planalto.gov.br/ccivil_03/leis/leis_2004/l10.861.htm",
+      "provision_reference": "Arts. 5º e 8º citados nos atos do ciclo; dispositivos devem ser conferidos no texto integral"
+    },
+    {
+      "id": "doc_pn840_2018",
+      "title": "Portaria Normativa MEC nº 840, de 24 de agosto de 2018",
+      "document_type": "Portaria Normativa",
+      "issuer": "MEC",
+      "issue_date": "2018-08-24",
+      "publication_date": "2018-08-27",
+      "subject": "Dispõe sobre procedimentos do INEP relativos à avaliação de instituições, cursos e desempenho acadêmico de estudantes.",
+      "nature": "obrigacao_normativa",
+      "status": "vigente_conforme_mec_normas",
+      "modality_ids": [
+        "enade_bacharelado_cst",
+        "enade_licenciaturas_teorica_pnd",
+        "enade_licenciaturas_pratica",
+        "enamed_medicina"
+      ],
+      "official_url": "https://mecnormas.mec.gov.br/pesquisa/detalhar/743",
+      "provision_reference": "Art. 1º e art. 40 mencionados nos atos do ciclo"
+    },
+    {
+      "id": "doc_portaria610_2024",
+      "title": "Portaria MEC nº 610, de 27 de junho de 2024",
+      "document_type": "Portaria",
+      "issuer": "MEC",
+      "issue_date": "2024-06-27",
+      "publication_date": null,
+      "subject": "Estabelece novo ciclo avaliativo do ENADE, iniciado em 2025, conforme referência institucional do INEP.",
+      "nature": "obrigacao_normativa",
+      "status": "referencia_estrutural",
+      "modality_ids": [
+        "enade_bacharelado_cst",
+        "enade_licenciaturas_teorica_pnd",
+        "enade_licenciaturas_pratica"
+      ],
+      "official_url": "https://www.gov.br/inep/pt-br/relatorio-anual-de-atividades-e-gestao-do-inep-2025/avaliacoes-e-exames-educacionais/avaliacoes-exames-nacionais/enade",
+      "provision_reference": "Consultar texto integral da Portaria para dispositivos aplicáveis"
+    },
+    {
+      "id": "doc_portaria330_2025",
+      "title": "Portaria MEC nº 330, de 23 de abril de 2025",
+      "document_type": "Portaria",
+      "issuer": "MEC",
+      "issue_date": "2025-04-23",
+      "publication_date": null,
+      "subject": "Ato citado como fundamento na Portaria MEC nº 276/2026 e no Edital do ENAMED.",
+      "nature": "obrigacao_normativa",
+      "status": "referencia_citada_requer_leitura_integral",
+      "modality_ids": [
+        "enade_bacharelado_cst",
+        "enade_licenciaturas_teorica_pnd",
+        "enade_licenciaturas_pratica",
+        "enamed_medicina"
+      ],
+      "official_url": "https://mecnormas.mec.gov.br/",
+      "provision_reference": "Ato citado nos considerandos da Portaria MEC nº 276/2026"
+    },
+    {
+      "id": "doc_portaria359_2025",
+      "title": "Portaria INEP nº 359, de 29 de maio de 2025",
+      "document_type": "Portaria",
+      "issuer": "INEP",
+      "issue_date": "2025-05-29",
+      "publication_date": null,
+      "subject": "Ato citado como fundamento em editais do ENADE 2026.",
+      "nature": "obrigacao_normativa",
+      "status": "referencia_citada_requer_leitura_integral",
+      "modality_ids": [
+        "enade_licenciaturas_pratica",
+        "enamed_medicina"
+      ],
+      "official_url": "https://mecnormas.mec.gov.br/",
+      "provision_reference": "Citada nos considerandos do Edital INEP nº 30/2026 e do Edital ENAMED"
+    },
+    {
+      "id": "doc_portaria276_2026",
+      "title": "Portaria MEC nº 276, de 27 de março de 2026",
+      "document_type": "Portaria",
+      "issuer": "MEC",
+      "issue_date": "2026-03-27",
+      "publication_date": "2026-03-30",
+      "subject": "Dispõe sobre o ENADE 2026 para licenciaturas, bacharelados e cursos superiores de tecnologia, referentes ao ano II do ciclo avaliativo.",
+      "nature": "obrigacao_normativa",
+      "status": "vigente",
+      "modality_ids": [
+        "enade_bacharelado_cst",
+        "enade_licenciaturas_teorica_pnd",
+        "enade_licenciaturas_pratica"
+      ],
+      "official_url": "https://mecnormas.mec.gov.br/pesquisa/detalhar/9174",
+      "provision_reference": "Art. 1º e demais dispositivos; leitura integral necessária"
+    },
+    {
+      "id": "doc_edital30_ap_2026",
+      "title": "Edital INEP nº 30, de 30 de março de 2026 — Avaliação da Prática",
+      "document_type": "Edital",
+      "issuer": "INEP",
+      "issue_date": "2026-03-30",
+      "publication_date": "2026-04-01",
+      "subject": "Diretrizes, procedimentos e prazos da Avaliação da Prática do ENADE das Licenciaturas 2026.",
+      "nature": "orientacao_operacional_oficial",
+      "status": "retificado_em_2026-06-12",
+      "modality_ids": [
+        "enade_licenciaturas_pratica"
+      ],
+      "official_url": "https://mecnormas.mec.gov.br/pesquisa/detalhar/9227",
+      "related_document_ids": [
+        "doc_retificacao_edital30_2026_06"
+      ],
+      "provision_reference": "Itens 1 e 5; cronograma deve ser lido na versão retificada"
+    },
+    {
+      "id": "doc_retificacao_edital30_2026_06",
+      "title": "Retificação de 12 de junho de 2026 — Edital INEP nº 30/2026",
+      "document_type": "Retificação",
+      "issuer": "INEP",
+      "issue_date": "2026-06-12",
+      "publication_date": "2026-06-12",
+      "subject": "Altera o cronograma do Edital INEP nº 30/2026 da Avaliação da Prática.",
+      "nature": "orientacao_operacional_oficial",
+      "status": "retificacao_vinculada",
+      "modality_ids": [
+        "enade_licenciaturas_pratica"
+      ],
+      "official_url": "https://mecnormas.mec.gov.br/pesquisa/detalhar/12369",
+      "related_document_ids": [
+        "doc_edital30_ap_2026"
+      ],
+      "provision_reference": "Item 5 — cronograma; conferir texto integral para cada data alterada"
+    },
+    {
+      "id": "doc_edital49_enade_2026",
+      "title": "Edital INEP nº 49, de 24 de abril de 2026 — ENADE 2026",
+      "document_type": "Edital",
+      "issuer": "INEP",
+      "issue_date": "2026-04-24",
+      "publication_date": null,
+      "subject": "Diretrizes, procedimentos e prazos gerais da edição 2026 do ENADE; posteriormente republicado e retificado.",
+      "nature": "orientacao_operacional_oficial",
+      "status": "republicado_e_retificado",
+      "modality_ids": [
+        "enade_bacharelado_cst",
+        "enamed_medicina"
+      ],
+      "official_url": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/legislacao/enade",
+      "related_document_ids": [
+        "doc_republicacao_edital49_2026",
+        "doc_retificacao_edital49_2026"
+      ],
+      "provision_reference": "Consultar versão republicada e retificações vinculadas; não usar isoladamente a versão inicial"
+    },
+    {
+      "id": "doc_edital61_bach_cst_2026",
+      "title": "Edital INEP nº 61, de 14 de maio de 2026 — Bacharelados e CST",
+      "document_type": "Edital",
+      "issuer": "INEP",
+      "issue_date": "2026-05-14",
+      "publication_date": null,
+      "subject": "Diretrizes, procedimentos e prazos do ENADE 2026 para bacharelados e cursos superiores de tecnologia, exceto Medicina.",
+      "nature": "orientacao_operacional_oficial",
+      "status": "listado_no_portal_inep",
+      "modality_ids": [
+        "enade_bacharelado_cst"
+      ],
+      "official_url": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/legislacao/enade",
+      "provision_reference": "Consultar texto integral do edital e eventuais retificações"
+    },
+    {
+      "id": "doc_edital67_pnd_2026",
+      "title": "Edital INEP nº 67, de 22 de maio de 2026 — PND",
+      "document_type": "Edital",
+      "issuer": "INEP",
+      "issue_date": "2026-05-22",
+      "publication_date": null,
+      "subject": "Diretrizes, procedimentos e prazos da Prova Nacional Docente 2026.",
+      "nature": "orientacao_operacional_oficial",
+      "status": "retificado_em_2026-08-28_e_2026-10-01",
+      "modality_ids": [
+        "enade_licenciaturas_teorica_pnd"
+      ],
+      "official_url": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/legislacao/prova-nacional-docente",
+      "related_document_ids": [
+        "doc_retificacao_edital67_2026_08",
+        "doc_retificacao_edital67_2026_10"
+      ],
+      "provision_reference": "Cronograma e regras operacionais; considerar retificações"
+    },
+    {
+      "id": "doc_retificacao_edital67_2026_08",
+      "title": "Retificação do Edital nº 67/2026 — Cartão de Confirmação",
+      "document_type": "Retificação",
+      "issuer": "INEP",
+      "issue_date": "2026-08-28",
+      "publication_date": "2026-08-28",
+      "subject": "Altera a data de divulgação do Cartão de Confirmação da Inscrição da PND 2026 para 9 de setembro; demais disposições permanecem inalteradas segundo notícia oficial.",
+      "nature": "orientacao_operacional_oficial",
+      "status": "retificacao_vinculada",
+      "modality_ids": [
+        "enade_licenciaturas_teorica_pnd"
+      ],
+      "official_url": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/prova-nacional-docente/pnd-cartao-de-confirmacao-da-inscricao-sera-divulgado-em-9-9",
+      "related_document_ids": [
+        "doc_edital67_pnd_2026"
+      ],
+      "provision_reference": "Cronograma — divulgação do Cartão de Confirmação"
+    },
+    {
+      "id": "doc_retificacao_edital67_2026_10",
+      "title": "Retificação de 1º de outubro de 2026 — Edital INEP nº 67/2026",
+      "document_type": "Retificação",
+      "issuer": "INEP",
+      "issue_date": "2026-10-01",
+      "publication_date": "2026-10-01",
+      "subject": "Retifica o Edital nº 67/2026 da Prova Nacional Docente.",
+      "nature": "orientacao_operacional_oficial",
+      "status": "retificacao_vinculada",
+      "modality_ids": [
+        "enade_licenciaturas_teorica_pnd"
+      ],
+      "official_url": "https://mecnormas.mec.gov.br/pesquisa/assunto/regulacao-e-supervisao",
+      "related_document_ids": [
+        "doc_edital67_pnd_2026"
+      ],
+      "provision_reference": "Texto e itens alterados devem ser extraídos do ato integral"
+    },
+    {
+      "id": "doc_mp1370_2026",
+      "title": "Medida Provisória nº 1.370, de 19 de junho de 2026",
+      "document_type": "Medida Provisória",
+      "issuer": "Presidência da República",
+      "issue_date": "2026-06-19",
+      "publication_date": "2026-06-19",
+      "subject": "Altera leis relacionadas à formação médica e ao ENAMED; fundamento das adequações do regime semestral do exame.",
+      "nature": "obrigacao_normativa",
+      "status": "vigencia_e_conversao_a_verificar",
+      "modality_ids": [
+        "enamed_medicina"
+      ],
+      "official_url": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/legislacao/enamed",
+      "provision_reference": "Texto integral da MP e situação legislativa devem ser conferidos no Planalto"
+    },
+    {
+      "id": "doc_edital71_enamed_2026",
+      "title": "Edital INEP nº 71, de 28 de maio de 2026 — ENAMED 2026",
+      "document_type": "Edital",
+      "issuer": "INEP",
+      "issue_date": "2026-05-28",
+      "publication_date": null,
+      "subject": "Diretrizes, procedimentos e prazos do ENAMED 2026; republicado para adequação às alterações legais de 2026.",
+      "nature": "orientacao_operacional_oficial",
+      "status": "republicado",
+      "modality_ids": [
+        "enamed_medicina"
+      ],
+      "official_url": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/legislacao/enamed",
+      "related_document_ids": [
+        "doc_republicacao_edital71_2026",
+        "doc_edital146_enamed_2026"
+      ],
+      "provision_reference": "Consultar versão republicada; versão original não deve ser usada isoladamente"
+    },
+    {
+      "id": "doc_republicacao_edital71_2026",
+      "title": "Republicação do Edital INEP nº 71/2026 — ENAMED",
+      "document_type": "Republicação de Edital",
+      "issuer": "INEP",
+      "issue_date": "2026-05-28",
+      "publication_date": "2026-08-21",
+      "subject": "Republica o Edital nº 71/2026 e atualiza critérios de habilitação e regularidade conforme alterações legais do ENAMED.",
+      "nature": "orientacao_operacional_oficial",
+      "status": "versao_republicada",
+      "modality_ids": [
+        "enamed_medicina"
+      ],
+      "official_url": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/enamed/inep-republica-edital-do-enamed-2026-e-detalha-regras-para-estudantes/",
+      "related_document_ids": [
+        "doc_edital71_enamed_2026",
+        "doc_mp1370_2026"
+      ],
+      "provision_reference": "Versão republicada do edital; consultar PDF vinculado na notícia"
+    },
+    {
+      "id": "doc_republicacao_edital49_2026",
+      "title": "Republicação do Edital INEP nº 49/2026 — ENADE",
+      "document_type": "Republicação de Edital",
+      "issuer": "INEP",
+      "issue_date": "2026-04-24",
+      "publication_date": "2026-08-12",
+      "subject": "Republicação do Edital nº 49/2026 com adequações decorrentes da MP nº 1.370/2026, especialmente quanto ao ENAMED.",
+      "nature": "orientacao_operacional_oficial",
+      "status": "versao_republicada_com_retificacoes_posteriores",
+      "modality_ids": [
+        "enade_bacharelado_cst",
+        "enamed_medicina"
+      ],
+      "official_url": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/enamed/inep-atualiza-regras-do-enade-de-medicina-e-adequa-o-enamed-ao-regime-semestral/",
+      "related_document_ids": [
+        "doc_edital49_enade_2026",
+        "doc_mp1370_2026"
+      ],
+      "provision_reference": "Republicação e alterações posteriores; conferir a cadeia de retificações"
+    },
+    {
+      "id": "doc_edital146_enamed_2026",
+      "title": "Edital INEP nº 146, de 10 de setembro de 2026 — reaplicação ENAMED",
+      "document_type": "Edital complementar",
+      "issuer": "INEP",
+      "issue_date": "2026-09-10",
+      "publication_date": null,
+      "subject": "Regras e cronograma complementar relativo à reaplicação do ENAMED.",
+      "nature": "orientacao_operacional_oficial",
+      "status": "listado_no_portal_inep",
+      "modality_ids": [
+        "enamed_medicina"
+      ],
+      "official_url": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/legislacao/enamed",
+      "related_document_ids": [
+        "doc_edital71_enamed_2026"
+      ],
+      "provision_reference": "Consultar texto integral do edital complementar"
+    },
+    {
+      "id": "doc_edital49_retificacao_out2026",
+      "title": "Retificação do Edital nº 49/2026 — Questionário do Ingressante",
+      "document_type": "Retificação",
+      "issuer": "INEP",
+      "issue_date": "2026-10-27",
+      "publication_date": "2026-10-27",
+      "subject": "Altera o período de preenchimento do Questionário do Ingressante para estudantes de bacharelados e CST para 30/10 a 18/12/2026.",
+      "nature": "orientacao_operacional_oficial",
+      "status": "retificacao_vinculada",
+      "modality_ids": [
+        "enade_bacharelado_cst"
+      ],
+      "official_url": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/enade/enade-2026-ingressantes-tem-ate-18-12-para-preencher-questionario",
+      "related_document_ids": [
+        "doc_edital49_enade_2026",
+        "doc_edital61_bach_cst_2026"
+      ],
+      "provision_reference": "Cronograma — Questionário do Ingressante"
+    }
+  ],
+  "document_relations": [
+    {
+      "from": "doc_edital30_ap_2026",
+      "to": "doc_retificacao_edital30_2026_06",
+      "relation": "retificado_por"
+    },
+    {
+      "from": "doc_edital67_pnd_2026",
+      "to": "doc_retificacao_edital67_2026_08",
+      "relation": "retificado_por"
+    },
+    {
+      "from": "doc_edital67_pnd_2026",
+      "to": "doc_retificacao_edital67_2026_10",
+      "relation": "retificado_por"
+    },
+    {
+      "from": "doc_edital71_enamed_2026",
+      "to": "doc_republicacao_edital71_2026",
+      "relation": "republicado_como"
+    },
+    {
+      "from": "doc_edital49_enade_2026",
+      "to": "doc_republicacao_edital49_2026",
+      "relation": "republicado_como"
+    },
+    {
+      "from": "doc_edital49_enade_2026",
+      "to": "doc_edital49_retificacao_out2026",
+      "relation": "retificado_por"
+    },
+    {
+      "from": "doc_republicacao_edital71_2026",
+      "to": "doc_mp1370_2026",
+      "relation": "fundamentado_em"
+    }
   ]
 }
