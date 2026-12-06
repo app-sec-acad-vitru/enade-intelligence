@@ -3,7 +3,7 @@
   "catalog_name": "ENADE Intelligence — Catálogo inicial de dados oficiais",
   "reference_date": "2026-12-06",
   "editorial_status": "base_inicial_com_fontes_oficiais",
-  "note": "Catálogo inicial de referência. Não representa integração automática, base completa de eventos ou dados de estudantes.",
+  "note": "Catálogo inicial de referência oficial. A cadeia normativa do ENAMED inclui a conversão da MP nº 1.370/2026 na Lei nº 15.527/2026; a compatibilização entre lei e editais de 2026 permanece sujeita a revisão técnica. Não representa integração automática, base completa de eventos ou dados de estudantes.",
   "modalities": [
     {
       "id": "enade_bacharelado_cst",
@@ -134,6 +134,15 @@
       "source_type": "official_legislation_repository",
       "url": "https://www.planalto.gov.br/ccivil_03/",
       "priority": "high",
+      "status": "active"
+    },
+    {
+      "id": "planalto_lei15527_2026",
+      "institution": "Presidência da República",
+      "name": "Lei nº 15.527/2026 — ENAMED",
+      "source_type": "official_legislation",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15527.htm",
+      "priority": "critical",
       "status": "active"
     }
   ],
@@ -495,14 +504,17 @@
       "issuer": "Presidência da República",
       "issue_date": "2026-06-19",
       "publication_date": "2026-06-19",
-      "subject": "Altera leis relacionadas à formação médica e ao ENAMED; fundamento das adequações do regime semestral do exame.",
+      "subject": "Medida Provisória que instituiu alterações relativas ao ENAMED; convertida na Lei nº 15.527, de 6 de novembro de 2026.",
       "nature": "obrigacao_normativa",
-      "status": "vigencia_e_conversao_a_verificar",
+      "status": "convertida_na_lei_15_527_2026",
       "modality_ids": [
         "enamed_medicina"
       ],
-      "official_url": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/legislacao/enamed",
-      "provision_reference": "Texto integral da MP e situação legislativa devem ser conferidos no Planalto"
+      "official_url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/mpv/mpv1370.htm",
+      "provision_reference": "Texto integral da MP e situação legislativa devem ser conferidos no Planalto",
+      "related_document_ids": [
+        "doc_lei15527_2026"
+      ]
     },
     {
       "id": "doc_edital71_enamed_2026",
@@ -603,6 +615,28 @@
         "doc_edital61_bach_cst_2026"
       ],
       "provision_reference": "Cronograma — Questionário do Ingressante"
+    },
+    {
+      "id": "doc_lei15527_2026",
+      "title": "Lei nº 15.527, de 6 de novembro de 2026",
+      "document_type": "Lei",
+      "issuer": "Presidência da República",
+      "issue_date": "2026-11-06",
+      "publication_date": "2026-11-06",
+      "subject": "Institui o ENAMED e altera leis relacionadas à avaliação da formação médica, às etapas do exame, aos resultados, à proficiência e à regulação dos cursos de Medicina.",
+      "nature": "obrigacao_normativa",
+      "status": "vigente",
+      "modality_ids": [
+        "enamed_medicina"
+      ],
+      "official_url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15527.htm",
+      "related_document_ids": [
+        "doc_mp1370_2026",
+        "doc_edital71_enamed_2026",
+        "doc_republicacao_edital71_2026",
+        "doc_republicacao_edital49_2026"
+      ],
+      "provision_reference": "Arts. 1º a 16; especialmente arts. 2º a 7º e 14 a 16. A compatibilização com os editais de 2026 exige análise técnica específica."
     }
   ],
   "document_relations": [
@@ -640,6 +674,11 @@
       "from": "doc_republicacao_edital71_2026",
       "to": "doc_mp1370_2026",
       "relation": "fundamentado_em"
+    },
+    {
+      "from": "doc_mp1370_2026",
+      "to": "doc_lei15527_2026",
+      "relation": "convertida_em"
     }
   ]
 }
