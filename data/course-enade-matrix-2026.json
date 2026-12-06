@@ -1,0 +1,658 @@
+{
+  "schema_version": "1.0.0",
+  "reference_year": 2026,
+  "title": "Matriz Mestra de Enquadramento de Cursos — ENADE 2026",
+  "scope": "Enquadramento de cursos/ofertas por IES; não contém regras de habilitação individual de estudantes.",
+  "normative_method": {
+    "primary_key": [
+      "codigo_ies",
+      "codigo_curso",
+      "grau_academico",
+      "codigo_cine_rotulo"
+    ],
+    "rule": "Associar o curso à área somente quando houver correspondência do código do rótulo CINE Brasil e do grau acadêmico exigido pelo edital. Nome comercial isolado não enquadra.",
+    "validation": "O enquadramento normativo considera o rótulo CINE Brasil cadastrado no e-MEC e a compatibilidade entre PPC e matriz de referência, conforme Portaria MEC nº 276/2026, art. 3º.",
+    "modality": "A modalidade EAD, presencial ou semipresencial deve ser preservada como atributo da oferta, mas não substitui o critério de grau + CINE previsto na matriz.",
+    "outcomes": [
+      "enquadrado_candidato",
+      "pendente_validacao_ppc",
+      "divergencia_cadastral",
+      "nao_enquadrado_na_matriz"
+    ]
+  },
+  "sources": [
+    {
+      "issuer": "MEC",
+      "act": "Portaria MEC nº 276, de 27 de março de 2026",
+      "provision": "Arts. 1º a 3º; tabela de 40 áreas",
+      "url": "https://mecnormas.mec.gov.br/pesquisa/detalhar/9174"
+    },
+    {
+      "issuer": "INEP",
+      "act": "Edital nº 61, de 14 de maio de 2026",
+      "provision": "Item 4.1 — Bacharelados e Cursos Superiores de Tecnologia",
+      "url": "https://www.in.gov.br/web/dou/-/edital-n-61-de-14-de-maio-de-2026-705977430"
+    },
+    {
+      "issuer": "INEP",
+      "act": "Edital nº 49, de 24 de abril de 2026, republicado",
+      "provision": "Item 2.1 — áreas de avaliação; Licenciaturas, ENAMED, Bacharelados e CST",
+      "url": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/legislacao/enade"
+    },
+    {
+      "issuer": "INEP",
+      "act": "Edital nº 71, de 28 de maio de 2026, republicado",
+      "provision": "ENAMED 2026 — Medicina",
+      "url": "https://download.inep.gov.br/enamed/edital_71_de_28_de_maio_de_2026.pdf"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "licenciaturas",
+      "name": "Enade das Licenciaturas",
+      "degree_required": "Licenciatura",
+      "areas": [
+        {
+          "id": "lic_01",
+          "assessment_area": "Pedagogia",
+          "degree_required": "Licenciatura",
+          "cine_codes": [
+            "0113P01"
+          ],
+          "cine_labels": [
+            "Pedagogia"
+          ],
+          "normative_source": "Portaria MEC nº 276/2026, art. 1º, tabela Enade das Licenciaturas",
+          "source_url": "https://mecnormas.mec.gov.br/pesquisa/detalhar/9174"
+        },
+        {
+          "id": "lic_02",
+          "assessment_area": "Educação Física",
+          "degree_required": "Licenciatura",
+          "cine_codes": [
+            "0114E03"
+          ],
+          "cine_labels": [
+            "Educação Física; Formação de professor"
+          ],
+          "normative_source": "Portaria MEC nº 276/2026, art. 1º, tabela Enade das Licenciaturas",
+          "source_url": "https://mecnormas.mec.gov.br/pesquisa/detalhar/9174"
+        },
+        {
+          "id": "lic_03",
+          "assessment_area": "Matemática",
+          "degree_required": "Licenciatura",
+          "cine_codes": [
+            "0114M01"
+          ],
+          "cine_labels": [
+            "Matemática; Formação de professor"
+          ],
+          "normative_source": "Portaria MEC nº 276/2026, art. 1º, tabela Enade das Licenciaturas",
+          "source_url": "https://mecnormas.mec.gov.br/pesquisa/detalhar/9174"
+        },
+        {
+          "id": "lic_04",
+          "assessment_area": "Biologia",
+          "degree_required": "Licenciatura",
+          "cine_codes": [
+            "0114B01"
+          ],
+          "cine_labels": [
+            "Biologia; Formação de professor"
+          ],
+          "normative_source": "Portaria MEC nº 276/2026, art. 1º, tabela Enade das Licenciaturas",
+          "source_url": "https://mecnormas.mec.gov.br/pesquisa/detalhar/9174"
+        },
+        {
+          "id": "lic_05",
+          "assessment_area": "História",
+          "degree_required": "Licenciatura",
+          "cine_codes": [
+            "0114H01"
+          ],
+          "cine_labels": [
+            "História; Formação de professor"
+          ],
+          "normative_source": "Portaria MEC nº 276/2026, art. 1º, tabela Enade das Licenciaturas",
+          "source_url": "https://mecnormas.mec.gov.br/pesquisa/detalhar/9174"
+        },
+        {
+          "id": "lic_06",
+          "assessment_area": "Letras Português",
+          "degree_required": "Licenciatura",
+          "cine_codes": [
+            "0115L13"
+          ],
+          "cine_labels": [
+            "Letras Português; Formação de professor"
+          ],
+          "normative_source": "Portaria MEC nº 276/2026, art. 1º, tabela Enade das Licenciaturas",
+          "source_url": "https://mecnormas.mec.gov.br/pesquisa/detalhar/9174"
+        },
+        {
+          "id": "lic_07",
+          "assessment_area": "Química",
+          "degree_required": "Licenciatura",
+          "cine_codes": [
+            "0114Q01"
+          ],
+          "cine_labels": [
+            "Química; Formação de professor"
+          ],
+          "normative_source": "Portaria MEC nº 276/2026, art. 1º, tabela Enade das Licenciaturas",
+          "source_url": "https://mecnormas.mec.gov.br/pesquisa/detalhar/9174"
+        },
+        {
+          "id": "lic_08",
+          "assessment_area": "Física",
+          "degree_required": "Licenciatura",
+          "cine_codes": [
+            "0114F02"
+          ],
+          "cine_labels": [
+            "Física; Formação de professor"
+          ],
+          "normative_source": "Portaria MEC nº 276/2026, art. 1º, tabela Enade das Licenciaturas",
+          "source_url": "https://mecnormas.mec.gov.br/pesquisa/detalhar/9174"
+        },
+        {
+          "id": "lic_09",
+          "assessment_area": "Geografia",
+          "degree_required": "Licenciatura",
+          "cine_codes": [
+            "0114G01"
+          ],
+          "cine_labels": [
+            "Geografia; Formação de professor"
+          ],
+          "normative_source": "Portaria MEC nº 276/2026, art. 1º, tabela Enade das Licenciaturas",
+          "source_url": "https://mecnormas.mec.gov.br/pesquisa/detalhar/9174"
+        },
+        {
+          "id": "lic_10",
+          "assessment_area": "Letras Português e Inglês",
+          "degree_required": "Licenciatura",
+          "cine_codes": [
+            "0115L15"
+          ],
+          "cine_labels": [
+            "Letras Português Inglês; Formação de professor"
+          ],
+          "normative_source": "Portaria MEC nº 276/2026, art. 1º, tabela Enade das Licenciaturas",
+          "source_url": "https://mecnormas.mec.gov.br/pesquisa/detalhar/9174"
+        },
+        {
+          "id": "lic_11",
+          "assessment_area": "Letras Inglês",
+          "degree_required": "Licenciatura",
+          "cine_codes": [
+            "0115L04"
+          ],
+          "cine_labels": [
+            "Letras Inglês; Formação de professor"
+          ],
+          "normative_source": "Portaria MEC nº 276/2026, art. 1º, tabela Enade das Licenciaturas",
+          "source_url": "https://mecnormas.mec.gov.br/pesquisa/detalhar/9174"
+        },
+        {
+          "id": "lic_12",
+          "assessment_area": "Filosofia",
+          "degree_required": "Licenciatura",
+          "cine_codes": [
+            "0114F01"
+          ],
+          "cine_labels": [
+            "Filosofia; Formação de professor"
+          ],
+          "normative_source": "Portaria MEC nº 276/2026, art. 1º, tabela Enade das Licenciaturas",
+          "source_url": "https://mecnormas.mec.gov.br/pesquisa/detalhar/9174"
+        },
+        {
+          "id": "lic_13",
+          "assessment_area": "Ciências Sociais",
+          "degree_required": "Licenciatura",
+          "cine_codes": [
+            "0114C03"
+          ],
+          "cine_labels": [
+            "Ciências Sociais; Formação de professor"
+          ],
+          "normative_source": "Portaria MEC nº 276/2026, art. 1º, tabela Enade das Licenciaturas",
+          "source_url": "https://mecnormas.mec.gov.br/pesquisa/detalhar/9174"
+        },
+        {
+          "id": "lic_14",
+          "assessment_area": "Música",
+          "degree_required": "Licenciatura",
+          "cine_codes": [
+            "0114M02"
+          ],
+          "cine_labels": [
+            "Música; Formação de professor"
+          ],
+          "normative_source": "Portaria MEC nº 276/2026, art. 1º, tabela Enade das Licenciaturas",
+          "source_url": "https://mecnormas.mec.gov.br/pesquisa/detalhar/9174"
+        },
+        {
+          "id": "lic_15",
+          "assessment_area": "Artes Visuais",
+          "degree_required": "Licenciatura",
+          "cine_codes": [
+            "0114A02"
+          ],
+          "cine_labels": [
+            "Artes Visuais; Formação de professor"
+          ],
+          "normative_source": "Portaria MEC nº 276/2026, art. 1º, tabela Enade das Licenciaturas",
+          "source_url": "https://mecnormas.mec.gov.br/pesquisa/detalhar/9174"
+        },
+        {
+          "id": "lic_16",
+          "assessment_area": "Letras Português e Espanhol",
+          "degree_required": "Licenciatura",
+          "cine_codes": [
+            "0115L12"
+          ],
+          "cine_labels": [
+            "Letras Português Espanhol; Formação de professor"
+          ],
+          "normative_source": "Portaria MEC nº 276/2026, art. 1º, tabela Enade das Licenciaturas",
+          "source_url": "https://mecnormas.mec.gov.br/pesquisa/detalhar/9174"
+        },
+        {
+          "id": "lic_17",
+          "assessment_area": "Letras Espanhol",
+          "degree_required": "Licenciatura",
+          "cine_codes": [
+            "0115L02"
+          ],
+          "cine_labels": [
+            "Letras Espanhol; Formação de professor"
+          ],
+          "normative_source": "Portaria MEC nº 276/2026, art. 1º, tabela Enade das Licenciaturas",
+          "source_url": "https://mecnormas.mec.gov.br/pesquisa/detalhar/9174"
+        },
+        {
+          "id": "lic_18",
+          "assessment_area": "Computação",
+          "degree_required": "Licenciatura",
+          "cine_codes": [
+            "0114C05"
+          ],
+          "cine_labels": [
+            "Computação; Formação de professor"
+          ],
+          "normative_source": "Portaria MEC nº 276/2026, art. 1º, tabela Enade das Licenciaturas",
+          "source_url": "https://mecnormas.mec.gov.br/pesquisa/detalhar/9174"
+        },
+        {
+          "id": "lic_19",
+          "assessment_area": "Ciências Naturais",
+          "degree_required": "Licenciatura",
+          "cine_codes": [
+            "0114C02"
+          ],
+          "cine_labels": [
+            "Ciências Naturais; Formação de professor"
+          ],
+          "normative_source": "Portaria MEC nº 276/2026, art. 1º, tabela Enade das Licenciaturas",
+          "source_url": "https://mecnormas.mec.gov.br/pesquisa/detalhar/9174"
+        },
+        {
+          "id": "lic_20",
+          "assessment_area": "Teatro",
+          "degree_required": "Licenciatura",
+          "cine_codes": [
+            "0114T01"
+          ],
+          "cine_labels": [
+            "Teatro; Formação de professor"
+          ],
+          "normative_source": "Portaria MEC nº 276/2026, art. 1º, tabela Enade das Licenciaturas",
+          "source_url": "https://mecnormas.mec.gov.br/pesquisa/detalhar/9174"
+        },
+        {
+          "id": "lic_21",
+          "assessment_area": "Dança",
+          "degree_required": "Licenciatura",
+          "cine_codes": [
+            "0114D01"
+          ],
+          "cine_labels": [
+            "Dança; Formação de professor"
+          ],
+          "normative_source": "Portaria MEC nº 276/2026, art. 1º, tabela Enade das Licenciaturas",
+          "source_url": "https://mecnormas.mec.gov.br/pesquisa/detalhar/9174"
+        }
+      ]
+    },
+    {
+      "id": "bacharelados",
+      "name": "Enade — Bacharelados",
+      "degree_required": "Bacharelado",
+      "areas": [
+        {
+          "id": "bach_01",
+          "assessment_area": "Engenharia Civil",
+          "degree_required": "Bacharelado",
+          "cine_codes": [
+            "0732E01"
+          ],
+          "cine_labels": [
+            "Engenharia civil"
+          ],
+          "normative_source": "Edital INEP nº 61/2026, item 4.1",
+          "source_url": "https://www.in.gov.br/web/dou/-/edital-n-61-de-14-de-maio-de-2026-705977430"
+        },
+        {
+          "id": "bach_02",
+          "assessment_area": "Engenharia de Produção",
+          "degree_required": "Bacharelado",
+          "cine_codes": [
+            "0725E02"
+          ],
+          "cine_labels": [
+            "Engenharia de produção"
+          ],
+          "normative_source": "Edital INEP nº 61/2026, item 4.1",
+          "source_url": "https://www.in.gov.br/web/dou/-/edital-n-61-de-14-de-maio-de-2026-705977430"
+        },
+        {
+          "id": "bach_03",
+          "assessment_area": "Arquitetura e Urbanismo",
+          "degree_required": "Bacharelado",
+          "cine_codes": [
+            "0731A02"
+          ],
+          "cine_labels": [
+            "Arquitetura e urbanismo"
+          ],
+          "normative_source": "Edital INEP nº 61/2026, item 4.1",
+          "source_url": "https://www.in.gov.br/web/dou/-/edital-n-61-de-14-de-maio-de-2026-705977430"
+        },
+        {
+          "id": "bach_04",
+          "assessment_area": "Engenharia Mecânica",
+          "degree_required": "Bacharelado",
+          "cine_codes": [
+            "0715E02"
+          ],
+          "cine_labels": [
+            "Engenharia mecânica"
+          ],
+          "normative_source": "Edital INEP nº 61/2026, item 4.1",
+          "source_url": "https://www.in.gov.br/web/dou/-/edital-n-61-de-14-de-maio-de-2026-705977430"
+        },
+        {
+          "id": "bach_05",
+          "assessment_area": "Engenharia Elétrica",
+          "degree_required": "Bacharelado",
+          "cine_codes": [
+            "0713E05"
+          ],
+          "cine_labels": [
+            "Engenharia elétrica"
+          ],
+          "normative_source": "Edital INEP nº 61/2026, item 4.1",
+          "source_url": "https://www.in.gov.br/web/dou/-/edital-n-61-de-14-de-maio-de-2026-705977430"
+        },
+        {
+          "id": "bach_06",
+          "assessment_area": "Sistemas de Informação",
+          "degree_required": "Bacharelado",
+          "cine_codes": [
+            "0613S01"
+          ],
+          "cine_labels": [
+            "Sistemas de informação"
+          ],
+          "normative_source": "Edital INEP nº 61/2026, item 4.1",
+          "source_url": "https://www.in.gov.br/web/dou/-/edital-n-61-de-14-de-maio-de-2026-705977430"
+        },
+        {
+          "id": "bach_07",
+          "assessment_area": "Ciência da Computação",
+          "degree_required": "Bacharelado",
+          "cine_codes": [
+            "0613C01"
+          ],
+          "cine_labels": [
+            "Ciência da computação"
+          ],
+          "normative_source": "Edital INEP nº 61/2026, item 4.1",
+          "source_url": "https://www.in.gov.br/web/dou/-/edital-n-61-de-14-de-maio-de-2026-705977430"
+        },
+        {
+          "id": "bach_08",
+          "assessment_area": "Ciências Biológicas (Biologia)",
+          "degree_required": "Bacharelado",
+          "cine_codes": [
+            "0511B01"
+          ],
+          "cine_labels": [
+            "Ciências Biológicas (Biologia)"
+          ],
+          "normative_source": "Edital INEP nº 61/2026, item 4.1",
+          "source_url": "https://www.in.gov.br/web/dou/-/edital-n-61-de-14-de-maio-de-2026-705977430"
+        },
+        {
+          "id": "bach_09",
+          "assessment_area": "Engenharia de Computação",
+          "degree_required": "Bacharelado",
+          "cine_codes": [
+            "0714E04"
+          ],
+          "cine_labels": [
+            "Engenharia de computação"
+          ],
+          "normative_source": "Edital INEP nº 61/2026, item 4.1",
+          "source_url": "https://www.in.gov.br/web/dou/-/edital-n-61-de-14-de-maio-de-2026-705977430"
+        },
+        {
+          "id": "bach_10",
+          "assessment_area": "Engenharia Química",
+          "degree_required": "Bacharelado",
+          "cine_codes": [
+            "0711E05"
+          ],
+          "cine_labels": [
+            "Engenharia química"
+          ],
+          "normative_source": "Edital INEP nº 61/2026, item 4.1",
+          "source_url": "https://www.in.gov.br/web/dou/-/edital-n-61-de-14-de-maio-de-2026-705977430"
+        },
+        {
+          "id": "bach_11",
+          "assessment_area": "Engenharia de Controle e Automação",
+          "degree_required": "Bacharelado",
+          "cine_codes": [
+            "0714E05"
+          ],
+          "cine_labels": [
+            "Engenharia de controle e automação"
+          ],
+          "normative_source": "Edital INEP nº 61/2026, item 4.1",
+          "source_url": "https://www.in.gov.br/web/dou/-/edital-n-61-de-14-de-maio-de-2026-705977430"
+        },
+        {
+          "id": "bach_12",
+          "assessment_area": "Engenharia Ambiental",
+          "degree_required": "Bacharelado",
+          "cine_codes": [
+            "0712E01",
+            "0712E02"
+          ],
+          "cine_labels": [
+            "Engenharia ambiental",
+            "Engenharia ambiental e sanitária"
+          ],
+          "normative_source": "Edital INEP nº 61/2026, item 4.1",
+          "source_url": "https://www.in.gov.br/web/dou/-/edital-n-61-de-14-de-maio-de-2026-705977430"
+        },
+        {
+          "id": "bach_13",
+          "assessment_area": "Química",
+          "degree_required": "Bacharelado",
+          "cine_codes": [
+            "0531Q01"
+          ],
+          "cine_labels": [
+            "Química"
+          ],
+          "normative_source": "Edital INEP nº 61/2026, item 4.1",
+          "source_url": "https://www.in.gov.br/web/dou/-/edital-n-61-de-14-de-maio-de-2026-705977430"
+        },
+        {
+          "id": "bach_14",
+          "assessment_area": "Engenharia de Alimentos",
+          "degree_required": "Bacharelado",
+          "cine_codes": [
+            "0721E01"
+          ],
+          "cine_labels": [
+            "Engenharia de alimentos"
+          ],
+          "normative_source": "Edital INEP nº 61/2026, item 4.1",
+          "source_url": "https://www.in.gov.br/web/dou/-/edital-n-61-de-14-de-maio-de-2026-705977430"
+        }
+      ]
+    },
+    {
+      "id": "cst",
+      "name": "Enade — Cursos Superiores de Tecnologia",
+      "degree_required": "Tecnológico",
+      "areas": [
+        {
+          "id": "cst_01",
+          "assessment_area": "Análise e Desenvolvimento de Sistemas",
+          "degree_required": "Tecnológico",
+          "cine_codes": [
+            "0613S01"
+          ],
+          "cine_labels": [
+            "Sistemas de informação"
+          ],
+          "normative_source": "Edital INEP nº 61/2026, item 4.1",
+          "source_url": "https://www.in.gov.br/web/dou/-/edital-n-61-de-14-de-maio-de-2026-705977430"
+        },
+        {
+          "id": "cst_02",
+          "assessment_area": "Gestão da Tecnologia da Informação",
+          "degree_required": "Tecnológico",
+          "cine_codes": [
+            "0612G01"
+          ],
+          "cine_labels": [
+            "Gestão da tecnologia da informação"
+          ],
+          "normative_source": "Edital INEP nº 61/2026, item 4.1",
+          "source_url": "https://www.in.gov.br/web/dou/-/edital-n-61-de-14-de-maio-de-2026-705977430"
+        },
+        {
+          "id": "cst_03",
+          "assessment_area": "Gestão Ambiental",
+          "degree_required": "Tecnológico",
+          "cine_codes": [
+            "0712G01"
+          ],
+          "cine_labels": [
+            "Gestão ambiental"
+          ],
+          "normative_source": "Edital INEP nº 61/2026, item 4.1",
+          "source_url": "https://www.in.gov.br/web/dou/-/edital-n-61-de-14-de-maio-de-2026-705977430"
+        },
+        {
+          "id": "cst_04",
+          "assessment_area": "Redes de Computadores",
+          "degree_required": "Tecnológico",
+          "cine_codes": [
+            "0612R01"
+          ],
+          "cine_labels": [
+            "Redes de computadores"
+          ],
+          "normative_source": "Edital INEP nº 61/2026, item 4.1",
+          "source_url": "https://www.in.gov.br/web/dou/-/edital-n-61-de-14-de-maio-de-2026-705977430"
+        }
+      ]
+    },
+    {
+      "id": "enamed",
+      "name": "ENAMED — Medicina",
+      "degree_required": "Bacharelado",
+      "areas": [
+        {
+          "id": "enamed_01",
+          "assessment_area": "Medicina",
+          "degree_required": "Bacharelado",
+          "cine_codes": [
+            "0912M01"
+          ],
+          "cine_labels": [
+            "Medicina"
+          ],
+          "normative_source": "Portaria MEC nº 276/2026, art. 1º, tabela ENAMED; Edital INEP nº 71/2026 republicado",
+          "source_url": "https://mecnormas.mec.gov.br/pesquisa/detalhar/9174"
+        }
+      ]
+    }
+  ],
+  "exceptions": [
+    {
+      "id": "cine_shared_0613S01",
+      "cine_code": "0613S01",
+      "rule": "O mesmo código CINE aparece em duas áreas: Sistemas de Informação (Bacharelado) e Análise e Desenvolvimento de Sistemas (Tecnológico). A separação obrigatória é pelo grau acadêmico + código CINE; não classificar apenas pelo CINE."
+    },
+    {
+      "id": "engineering_environmental",
+      "cine_codes": [
+        "0712E01",
+        "0712E02"
+      ],
+      "rule": "Os dois códigos estão vinculados à área Engenharia Ambiental no Edital nº 61/2026."
+    }
+  ],
+  "governance": {
+    "public_catalog_is_not_evidence_of_emec_status": true,
+    "no_course_name_only_match": true,
+    "no_student_level_data": true,
+    "preserve_ies_and_course_codes": true,
+    "active_status_required_for_active_portfolio_counts": true,
+    "ppc_compatibility_review_required": true,
+    "no_automatic_final_regulatory_conclusion_from_cine_alone": true
+  },
+  "institutional_base_snapshot": {
+    "source_file": "0. Base.e-MEC.xlsx",
+    "sheet": "Base.Análise.e-MEC",
+    "reference_date": "2026-12-06",
+    "total_records": 1136,
+    "active_records": 528,
+    "active_records_missing_cine_code_or_label": 14,
+    "active_licenciatura_records": 57,
+    "active_licenciatura_records_matching_21_cine_rules": 48,
+    "active_licenciatura_records_not_matching_21_cine_rules": 9,
+    "active_medicine_records": 2,
+    "brands": {
+      "UNIASSELVI": {
+        "Bacharelado": 116,
+        "Licenciatura": 30,
+        "Tecnologico": 98,
+        "total": 244
+      },
+      "UNICESUMAR": {
+        "Bacharelado": 159,
+        "Licenciatura": 27,
+        "Tecnologico": 98,
+        "total": 284
+      }
+    },
+    "caveat": "O snapshot é uma fotografia da planilha recebida, não uma consulta em tempo real ao e-MEC. Contagens representam registros de cursos/ofertas da base, não necessariamente cursos distintos após deduplicação de locais de oferta."
+  },
+  "statuses": {
+    "enquadrado_candidato": "Código CINE e grau correspondem a uma regra da edição; ainda requer validação de PPC e demais dados cadastrais.",
+    "pendente_validacao_ppc": "Correspondência cadastral encontrada, mas compatibilidade do PPC não foi validada.",
+    "divergencia_cadastral": "Código CINE ausente/inconsistente, grau divergente ou dados cadastrais conflitantes.",
+    "nao_enquadrado_na_matriz": "Não há correspondência exata nas áreas e códigos desta edição; não significa dispensa de avaliação fora do escopo desta matriz."
+  }
+}
