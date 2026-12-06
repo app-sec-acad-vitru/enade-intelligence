@@ -197,6 +197,7 @@
       populateImpactFilters();page=1;render();
     }catch(e){$("courseResults").textContent="Não foi possível processar a planilha: "+e.message;}
   });
+  document.querySelectorAll("[data-portfolio-tab]").forEach(button=>button.addEventListener("click",()=>{const key=button.dataset.portfolioTab;document.querySelectorAll("[data-portfolio-tab]").forEach(b=>b.classList.toggle("active",b===button));document.querySelectorAll("[data-portfolio-panel]").forEach(p=>p.classList.toggle("active",p.dataset.portfolioPanel===key));}));
   $("exportCourseCsv")?.addEventListener("click",exportFilteredCsv);
   $("exportCourseWorkflow")?.addEventListener("click",exportWorkflow);
   ["workflowSearch","workflowStatusFilter"].forEach(id=>$(id)?.addEventListener(id==="workflowSearch"?"input":"change",renderWorkflow));
