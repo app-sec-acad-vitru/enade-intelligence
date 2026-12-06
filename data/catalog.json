@@ -1,0 +1,247 @@
+{
+  "schema_version": "1.0.0",
+  "catalog_name": "ENADE Intelligence — Catálogo inicial de dados oficiais",
+  "reference_date": "2026-12-06",
+  "editorial_status": "base_inicial_com_fontes_oficiais",
+  "note": "Catálogo inicial de referência. Não representa integração automática, base completa de eventos ou dados de estudantes.",
+  "modalities": [
+    {
+      "id": "enade_bacharelado_cst",
+      "name": "ENADE — Bacharelados e Cursos Superiores de Tecnologia",
+      "family": "ENADE",
+      "track": "avaliacao_teorica",
+      "edition_year": 2026,
+      "source_ids": [
+        "inep_enade_faq",
+        "inep_enade_bach_cst"
+      ],
+      "official_url": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enade-bacharelado-e-superiores-de-tecnologia"
+    },
+    {
+      "id": "enade_licenciaturas_teorica_pnd",
+      "name": "ENADE das Licenciaturas — Avaliação Teórica via PND",
+      "family": "ENADE das Licenciaturas",
+      "track": "avaliacao_teorica",
+      "edition_year": 2026,
+      "source_ids": [
+        "inep_pnd_legislacao",
+        "inep_enade_faq"
+      ],
+      "official_url": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/legislacao/prova-nacional-docente"
+    },
+    {
+      "id": "enade_licenciaturas_pratica",
+      "name": "ENADE das Licenciaturas — Avaliação da Prática",
+      "family": "ENADE das Licenciaturas",
+      "track": "avaliacao_pratica",
+      "edition_year": 2026,
+      "source_ids": [
+        "mec_normas",
+        "inep_enade_2026"
+      ],
+      "official_url": "https://mecnormas.mec.gov.br/pesquisa/detalhar/9227"
+    },
+    {
+      "id": "enamed_medicina",
+      "name": "ENAMED — Medicina",
+      "family": "ENAMED",
+      "track": "avaliacao_medica",
+      "edition_year": 2026,
+      "source_ids": [
+        "inep_enamed_legislacao",
+        "inep_enamed_faq"
+      ],
+      "official_url": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/legislacao/enamed"
+    }
+  ],
+  "sources": [
+    {
+      "id": "inep_enade_faq",
+      "institution": "INEP",
+      "name": "Perguntas frequentes — ENADE",
+      "source_type": "official_guidance",
+      "url": "https://www.gov.br/inep/pt-br/acesso-a-informacao/perguntas-frequentes/exame-nacional-de-desempenho-dos-estudantes-enade",
+      "priority": "critical",
+      "status": "active"
+    },
+    {
+      "id": "inep_enade_bach_cst",
+      "institution": "INEP",
+      "name": "ENADE — Bacharelado e Superiores de Tecnologia",
+      "source_type": "official_program_page",
+      "url": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enade-bacharelado-e-superiores-de-tecnologia",
+      "priority": "critical",
+      "status": "active"
+    },
+    {
+      "id": "inep_enade_2026",
+      "institution": "INEP",
+      "name": "Notícia e diretrizes do ENADE 2026",
+      "source_type": "official_news",
+      "url": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/enade/inep-publica-diretrizes-cronogramas-e-prazos-relativos-a-edicao-do-enade-2026-que-orientarao-as-acoes-das-instituicoes-de-educacao-superior/",
+      "priority": "high",
+      "status": "active"
+    },
+    {
+      "id": "inep_pnd_legislacao",
+      "institution": "INEP",
+      "name": "Legislação — Prova Nacional Docente",
+      "source_type": "official_legislation_index",
+      "url": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/legislacao/prova-nacional-docente",
+      "priority": "critical",
+      "status": "active"
+    },
+    {
+      "id": "inep_enamed_legislacao",
+      "institution": "INEP",
+      "name": "Legislação — ENAMED",
+      "source_type": "official_legislation_index",
+      "url": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/legislacao/enamed",
+      "priority": "critical",
+      "status": "active"
+    },
+    {
+      "id": "inep_enamed_faq",
+      "institution": "INEP",
+      "name": "Perguntas frequentes — ENAMED",
+      "source_type": "official_guidance",
+      "url": "https://www.gov.br/inep/pt-br/acesso-a-informacao/perguntas-frequentes/exame-nacional-de-avaliacao-da-formacao-medica-enamed",
+      "priority": "high",
+      "status": "active"
+    },
+    {
+      "id": "mec_normas",
+      "institution": "MEC",
+      "name": "MEC Normas — pesquisa de atos",
+      "source_type": "official_normative_repository",
+      "url": "https://mecnormas.mec.gov.br/",
+      "priority": "critical",
+      "status": "active"
+    },
+    {
+      "id": "dou",
+      "institution": "Imprensa Nacional",
+      "name": "Diário Oficial da União",
+      "source_type": "official_gazette",
+      "url": "https://www.in.gov.br/",
+      "priority": "critical",
+      "status": "active"
+    },
+    {
+      "id": "planalto",
+      "institution": "Presidência da República",
+      "name": "Legislação — Portal Planalto",
+      "source_type": "official_legislation_repository",
+      "url": "https://www.planalto.gov.br/ccivil_03/",
+      "priority": "high",
+      "status": "active"
+    }
+  ],
+  "editions": [
+    {
+      "id": "enade_2026",
+      "year": 2026,
+      "scope": "ciclo avaliativo ENADE 2026",
+      "status": "em acompanhamento",
+      "modality_ids": [
+        "enade_bacharelado_cst",
+        "enade_licenciaturas_teorica_pnd",
+        "enade_licenciaturas_pratica",
+        "enamed_medicina"
+      ],
+      "source_ids": [
+        "inep_enade_faq",
+        "inep_enade_2026",
+        "inep_pnd_legislacao",
+        "inep_enamed_legislacao"
+      ],
+      "reference_date": "2026-12-06"
+    }
+  ],
+  "events": [
+    {
+      "id": "enade2026_bach_cst_prova",
+      "edition_id": "enade_2026",
+      "modality_id": "enade_bacharelado_cst",
+      "title": "Aplicação da prova — bacharelados e CST",
+      "event_type": "exam_application",
+      "start_date": "2026-11-29",
+      "end_date": "2026-11-29",
+      "date_status": "officially_published",
+      "source_id": "inep_enade_faq",
+      "source_url": "https://www.gov.br/inep/pt-br/acesso-a-informacao/perguntas-frequentes/exame-nacional-de-desempenho-dos-estudantes-enade"
+    },
+    {
+      "id": "enade2026_pnd_prova",
+      "edition_id": "enade_2026",
+      "modality_id": "enade_licenciaturas_teorica_pnd",
+      "title": "Aplicação da avaliação teórica — PND",
+      "event_type": "exam_application",
+      "start_date": "2026-09-20",
+      "end_date": "2026-09-20",
+      "date_status": "officially_published",
+      "source_id": "inep_enade_faq",
+      "source_url": "https://www.gov.br/inep/pt-br/acesso-a-informacao/perguntas-frequentes/exame-nacional-de-desempenho-dos-estudantes-enade"
+    },
+    {
+      "id": "enade2026_pnd_reaplicacao",
+      "edition_id": "enade_2026",
+      "modality_id": "enade_licenciaturas_teorica_pnd",
+      "title": "Reaplicação da avaliação teórica — PND",
+      "event_type": "exam_reapplication",
+      "start_date": "2026-10-18",
+      "end_date": "2026-10-18",
+      "date_status": "officially_published",
+      "source_id": "inep_enade_faq",
+      "source_url": "https://www.gov.br/inep/pt-br/acesso-a-informacao/perguntas-frequentes/exame-nacional-de-desempenho-dos-estudantes-enade"
+    },
+    {
+      "id": "enade2026_pnd_resultado_individual",
+      "edition_id": "enade_2026",
+      "modality_id": "enade_licenciaturas_teorica_pnd",
+      "title": "Divulgação do resultado individual e Boletim de Desempenho — PND",
+      "event_type": "individual_result",
+      "start_date": "2026-12-15",
+      "end_date": "2026-12-15",
+      "date_status": "officially_published",
+      "source_id": "inep_enade_faq",
+      "source_url": "https://www.gov.br/inep/pt-br/acesso-a-informacao/perguntas-frequentes/exame-nacional-de-desempenho-dos-estudantes-enade"
+    },
+    {
+      "id": "enade2026_pnd_microdados_conceito",
+      "edition_id": "enade_2026",
+      "modality_id": "enade_licenciaturas_teorica_pnd",
+      "title": "Previsão de divulgação dos microdados e Conceito ENADE",
+      "event_type": "data_release",
+      "start_date": "2027-03-10",
+      "end_date": "2027-03-10",
+      "date_status": "officially_published",
+      "source_id": "inep_enade_faq",
+      "source_url": "https://www.gov.br/inep/pt-br/acesso-a-informacao/perguntas-frequentes/exame-nacional-de-desempenho-dos-estudantes-enade"
+    },
+    {
+      "id": "enamed2026_prova",
+      "edition_id": "enade_2026",
+      "modality_id": "enamed_medicina",
+      "title": "Aplicação da prova — ENAMED",
+      "event_type": "exam_application",
+      "start_date": "2026-09-13",
+      "end_date": "2026-09-13",
+      "date_status": "officially_published",
+      "source_id": "inep_enamed_legislacao",
+      "source_url": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/legislacao/enamed"
+    },
+    {
+      "id": "enamed2026_reaplicacao",
+      "edition_id": "enade_2026",
+      "modality_id": "enamed_medicina",
+      "title": "Reaplicação — ENAMED",
+      "event_type": "exam_reapplication",
+      "start_date": "2026-10-18",
+      "end_date": "2026-10-18",
+      "date_status": "officially_published",
+      "source_id": "inep_enamed_legislacao",
+      "source_url": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/legislacao/enamed"
+    }
+  ]
+}
