@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0.0",
+  "title": "Histórico de matrizes ENADE",
+  "policy": {
+    "immutable_snapshots": true,
+    "comparison_key": [
+      "degree_required",
+      "cine_codes",
+      "assessment_area"
+    ],
+    "never_infer_future_rules": true,
+    "student_level_data": false
+  },
+  "editions": [
+    {
+      "edition": "2026",
+      "status": "published_reference",
+      "matrix_file": "data/course-enade-matrix-2026.json",
+      "reference_date": "2026-12-06",
+      "source_documents": [
+        {
+          "name": "Portaria MEC nº 276/2026",
+          "url": "https://mecnormas.mec.gov.br/pesquisa/detalhar/9174",
+          "scope": "Enade das Licenciaturas e ENAMED"
+        },
+        {
+          "name": "Edital INEP nº 61/2026",
+          "url": "https://www.in.gov.br/web/dou/-/edital-n-61-de-14-de-maio-de-2026-705977430",
+          "scope": "Bacharelados e Cursos Superiores de Tecnologia"
+        },
+        {
+          "name": "Edital INEP nº 49/2026",
+          "url": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/legislacao/enade",
+          "scope": "ENADE das Licenciaturas / PND"
+        },
+        {
+          "name": "Edital INEP nº 71/2026",
+          "url": "https://download.inep.gov.br/enamed/edital_71_de_28_de_maio_de_2026.pdf",
+          "scope": "ENAMED"
+        }
+      ],
+      "matrix_summary": {
+        "tracks": 4,
+        "assessment_areas": 40,
+        "licenciaturas": 21,
+        "bachelor_areas": 14,
+        "cst_areas": 4,
+        "enamed_areas": 1
+      },
+      "institutional_snapshot": {
+        "source_file": "0. Base.e-MEC.xlsx",
+        "sheet": "Base.Análise.e-MEC",
+        "reference_date": "2026-12-06",
+        "active_records": 528,
+        "candidate_matches": 120,
+        "cadastral_divergences": 14,
+        "no_matrix_match": 394,
+        "area_coverage": {
+          "mapped": 35,
+          "total": 40,
+          "percent": 87.5
+        },
+        "important_note": "Fotografia da planilha recebida; registros de cursos/ofertas, não necessariamente cursos distintos após deduplicação de locais. Correspondência CINE + grau é candidata e requer validação do PPC."
+      },
+      "change_log": [
+        {
+          "date": "2026-12-06",
+          "type": "snapshot_registered",
+          "description": "Matriz de referência 2026 registrada como versão histórica inicial; sem sobrescrita de versões anteriores."
+        }
+      ]
+    },
+    {
+      "edition": "2027",
+      "status": "awaiting_official_publication",
+      "matrix_file": null,
+      "reference_date": null,
+      "source_documents": [],
+      "matrix_summary": null,
+      "change_log": []
+    }
+  ],
+  "comparison_rules": {
+    "area_added": "Área presente na edição nova e ausente na anterior.",
+    "area_removed": "Área presente na edição anterior e ausente na nova.",
+    "rule_changed": "Mudança em grau exigido, código CINE ou rótulo CINE.",
+    "unchanged": "Área e critérios equivalentes nas duas versões.",
+    "pending": "Comparação indisponível enquanto uma das matrizes não estiver oficialmente publicada e validada."
+  }
+}
