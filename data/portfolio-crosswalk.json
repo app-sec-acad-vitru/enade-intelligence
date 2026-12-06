@@ -6,7 +6,8 @@
     "A captura representa apenas os cursos exibidos nas páginas consultadas, não o portfólio completo das instituições.",
     "A oferta comercial não comprova curso ativo no e-MEC, código de curso, local de oferta, grau acadêmico cadastrado ou existência de estudantes habilitados no ENADE.",
     "Correspondência nominal com uma matriz não substitui o enquadramento regulatório pela CINE Brasil e pela área de avaliação definida pelo INEP.",
-    "Ausência de correspondência nesta amostra não significa ausência de avaliação ou dispensa do ENADE."
+    "Ausência de correspondência nesta amostra não significa ausência de avaliação ou dispensa do ENADE.",
+    "A tabela de áreas e códigos CINE Brasil do Edital INEP nº 61/2026 foi estruturada como regra de enquadramento. Ainda não há códigos e-MEC/CINE institucionais para validar as ofertas listadas."
   ],
   "sources": [
     {
@@ -206,10 +207,10 @@
       "modality": "EAD",
       "catalog_url": "https://portal.uniasselvi.com.br/cursos/graduacao?page=2",
       "catalog_capture_status": "captured_from_public_catalog",
-      "matrix_match_status": "exact_title_match",
+      "matrix_match_status": "candidate_name_match_pending_cine",
       "matrix_document_id": "doc_portaria_inep_169_2026",
-      "matching_rule": "Nome do curso coincide com a área nominal da portaria específica; confirmar enquadramento CINE Brasil e código e-MEC.",
-      "regulatory_validation": "pending_eMEC_and_CINE_crosscheck"
+      "matching_rule": "A denominação coincide com uma área/matriz do ciclo, mas o enquadramento depende de validar o grau acadêmico e o código/rótulo CINE Brasil do curso no e-MEC.",
+      "regulatory_validation": "pending_official_course_cine_code"
     },
     {
       "id": "course_offer_014",
@@ -219,10 +220,10 @@
       "modality": "Presencial",
       "catalog_url": "https://portal.uniasselvi.com.br/cursos/graduacao?page=2",
       "catalog_capture_status": "captured_from_public_catalog",
-      "matrix_match_status": "exact_title_match",
+      "matrix_match_status": "candidate_name_match_pending_cine",
       "matrix_document_id": "doc_portaria_inep_169_2026",
-      "matching_rule": "Nome do curso coincide com a área nominal da portaria específica; confirmar enquadramento CINE Brasil e código e-MEC.",
-      "regulatory_validation": "pending_eMEC_and_CINE_crosscheck"
+      "matching_rule": "A denominação coincide com uma área/matriz do ciclo, mas o enquadramento depende de validar o grau acadêmico e o código/rótulo CINE Brasil do curso no e-MEC.",
+      "regulatory_validation": "pending_official_course_cine_code"
     },
     {
       "id": "course_offer_015",
@@ -427,10 +428,10 @@
       "modality": "Presencial",
       "catalog_url": "https://www.unicesumar.edu.br/cursos/graduacao/",
       "catalog_capture_status": "captured_from_public_catalog",
-      "matrix_match_status": "exact_title_match",
+      "matrix_match_status": "candidate_name_match_pending_cine",
       "matrix_document_id": "doc_portaria_inep_169_2026",
-      "matching_rule": "Nome do curso coincide com a área nominal da portaria específica; confirmar enquadramento CINE Brasil e código e-MEC.",
-      "regulatory_validation": "pending_eMEC_and_CINE_crosscheck"
+      "matching_rule": "A denominação coincide com uma área/matriz do ciclo, mas o enquadramento depende de validar o grau acadêmico e o código/rótulo CINE Brasil do curso no e-MEC.",
+      "regulatory_validation": "pending_official_course_cine_code"
     },
     {
       "id": "course_offer_031",
@@ -440,10 +441,10 @@
       "modality": "EAD",
       "catalog_url": "https://www.unicesumar.edu.br/cursos/graduacao/",
       "catalog_capture_status": "captured_from_public_catalog",
-      "matrix_match_status": "exact_title_match",
+      "matrix_match_status": "candidate_name_match_pending_cine",
       "matrix_document_id": "doc_portaria_inep_169_2026",
-      "matching_rule": "Nome do curso coincide com a área nominal da portaria específica; confirmar enquadramento CINE Brasil e código e-MEC.",
-      "regulatory_validation": "pending_eMEC_and_CINE_crosscheck"
+      "matching_rule": "A denominação coincide com uma área/matriz do ciclo, mas o enquadramento depende de validar o grau acadêmico e o código/rótulo CINE Brasil do curso no e-MEC.",
+      "regulatory_validation": "pending_official_course_cine_code"
     },
     {
       "id": "course_offer_032",
@@ -453,10 +454,10 @@
       "modality": "Presencial",
       "catalog_url": "https://www.unicesumar.edu.br/cursos/graduacao/",
       "catalog_capture_status": "captured_from_public_catalog",
-      "matrix_match_status": "exact_title_match",
+      "matrix_match_status": "candidate_name_match_pending_cine",
       "matrix_document_id": "doc_portaria_inep_155_2026",
-      "matching_rule": "Nome do curso coincide com a área nominal da portaria específica; confirmar enquadramento CINE Brasil e código e-MEC.",
-      "regulatory_validation": "pending_eMEC_and_CINE_crosscheck"
+      "matching_rule": "A denominação coincide com uma área/matriz do ciclo, mas o enquadramento depende de validar o grau acadêmico e o código/rótulo CINE Brasil do curso no e-MEC.",
+      "regulatory_validation": "pending_official_course_cine_code"
     },
     {
       "id": "course_offer_033",
@@ -557,10 +558,10 @@
       "modality": "EAD",
       "catalog_url": "https://www.unicesumar.edu.br/cursos/graduacao/",
       "catalog_capture_status": "captured_from_public_catalog",
-      "matrix_match_status": "exact_title_match",
+      "matrix_match_status": "candidate_name_match_pending_cine",
       "matrix_document_id": "doc_portaria_inep_157_2026",
-      "matching_rule": "Nome do curso coincide com a área nominal da portaria específica; confirmar enquadramento CINE Brasil e código e-MEC.",
-      "regulatory_validation": "pending_eMEC_and_CINE_crosscheck"
+      "matching_rule": "A denominação coincide com uma área/matriz do ciclo, mas o enquadramento depende de validar o grau acadêmico e o código/rótulo CINE Brasil do curso no e-MEC.",
+      "regulatory_validation": "pending_official_course_cine_code"
     },
     {
       "id": "course_offer_041",
@@ -609,10 +610,217 @@
       "modality": "Presencial",
       "catalog_url": "https://www.unicesumar.edu.br/cursos/graduacao/",
       "catalog_capture_status": "captured_from_public_catalog",
-      "matrix_match_status": "exact_title_match",
+      "matrix_match_status": "candidate_name_match_pending_cine",
       "matrix_document_id": "doc_portaria_inep_156_2026",
-      "matching_rule": "Nome do curso coincide com a área nominal da portaria específica; confirmar enquadramento CINE Brasil e código e-MEC.",
-      "regulatory_validation": "pending_eMEC_and_CINE_crosscheck"
+      "matching_rule": "A denominação coincide com uma área/matriz do ciclo, mas o enquadramento depende de validar o grau acadêmico e o código/rótulo CINE Brasil do curso no e-MEC.",
+      "regulatory_validation": "pending_official_course_cine_code"
+    }
+  ],
+  "methodology": {
+    "name": "Enquadramento por grau acadêmico e rótulo CINE Brasil",
+    "primary_rule": "O enquadramento no ENADE 2026 deve considerar conjuntamente o grau acadêmico conferido e o código/rótulo CINE Brasil vinculado à área de avaliação no Edital INEP nº 61/2026, item 4.1. A semelhança do nome comercial do curso, isoladamente, não comprova enquadramento.",
+    "source_document": "doc_edital61_bach_cst_2026",
+    "source_url": "https://www.in.gov.br/web/dou/-/edital-n-61-de-14-de-maio-de-2026-705977430",
+    "source_provision": "Item 4.1 e tabela de áreas de avaliação, códigos e rótulos CINE Brasil",
+    "cine_reference": "https://www.gov.br/inep/pt-br/acesso-a-informacao/perguntas-frequentes/cine-brasil",
+    "official_cadastro": "https://emec.mec.gov.br/",
+    "validation_status": "rules_transcribed_from_official_editais; institutional course codes not yet supplied",
+    "important_note": "O INEP informa que a classificação CINE Brasil dos cursos pode ser consultada no e-MEC. A classificação deve ser verificada para cada código de curso e local de oferta."
+  },
+  "assessment_area_rules": [
+    {
+      "area": "Engenharia Civil",
+      "degree_type": "Bacharelado",
+      "cine_codes": [
+        "0732E01"
+      ],
+      "cine_labels": [
+        "Engenharia civil"
+      ]
+    },
+    {
+      "area": "Engenharia de Produção",
+      "degree_type": "Bacharelado",
+      "cine_codes": [
+        "0725E02"
+      ],
+      "cine_labels": [
+        "Engenharia de produção"
+      ]
+    },
+    {
+      "area": "Arquitetura e Urbanismo",
+      "degree_type": "Bacharelado",
+      "cine_codes": [
+        "0731A02"
+      ],
+      "cine_labels": [
+        "Arquitetura e urbanismo"
+      ],
+      "ordinance_document_id": "doc_portaria_inep_155_2026"
+    },
+    {
+      "area": "Engenharia Mecânica",
+      "degree_type": "Bacharelado",
+      "cine_codes": [
+        "0715E02"
+      ],
+      "cine_labels": [
+        "Engenharia mecânica"
+      ]
+    },
+    {
+      "area": "Engenharia Elétrica",
+      "degree_type": "Bacharelado",
+      "cine_codes": [
+        "0713E05"
+      ],
+      "cine_labels": [
+        "Engenharia elétrica"
+      ]
+    },
+    {
+      "area": "Sistemas de Informação",
+      "degree_type": "Bacharelado",
+      "cine_codes": [
+        "0613S01"
+      ],
+      "cine_labels": [
+        "Sistemas de informação"
+      ],
+      "ordinance_document_id": "doc_portaria_inep_168_2026"
+    },
+    {
+      "area": "Ciência da Computação",
+      "degree_type": "Bacharelado",
+      "cine_codes": [
+        "0613C01"
+      ],
+      "cine_labels": [
+        "Ciência da computação"
+      ],
+      "ordinance_document_id": "doc_portaria_inep_157_2026"
+    },
+    {
+      "area": "Ciências Biológicas (Biologia)",
+      "degree_type": "Bacharelado",
+      "cine_codes": [
+        "0511B01"
+      ],
+      "cine_labels": [
+        "Ciências Biológicas (Biologia)"
+      ],
+      "ordinance_document_id": "doc_portaria_inep_156_2026"
+    },
+    {
+      "area": "Engenharia de Computação",
+      "degree_type": "Bacharelado",
+      "cine_codes": [
+        "0714E04"
+      ],
+      "cine_labels": [
+        "Engenharia de computação"
+      ]
+    },
+    {
+      "area": "Engenharia Química",
+      "degree_type": "Bacharelado",
+      "cine_codes": [
+        "0711E05"
+      ],
+      "cine_labels": [
+        "Engenharia química"
+      ],
+      "ordinance_document_id": "doc_portaria_inep_166_2026"
+    },
+    {
+      "area": "Engenharia de Controle e Automação",
+      "degree_type": "Bacharelado",
+      "cine_codes": [
+        "0714E05"
+      ],
+      "cine_labels": [
+        "Engenharia de controle e automação"
+      ]
+    },
+    {
+      "area": "Engenharia Ambiental",
+      "degree_type": "Bacharelado",
+      "cine_codes": [
+        "0712E01",
+        "0712E02"
+      ],
+      "cine_labels": [
+        "Engenharia ambiental",
+        "Engenharia ambiental e sanitária"
+      ],
+      "ordinance_document_id": "doc_portaria_inep_158_2026"
+    },
+    {
+      "area": "Química",
+      "degree_type": "Bacharelado",
+      "cine_codes": [
+        "0531Q01"
+      ],
+      "cine_labels": [
+        "Química"
+      ],
+      "ordinance_document_id": "doc_portaria_inep_167_2026"
+    },
+    {
+      "area": "Engenharia de Alimentos",
+      "degree_type": "Bacharelado",
+      "cine_codes": [
+        "0721E01"
+      ],
+      "cine_labels": [
+        "Engenharia de alimentos"
+      ],
+      "ordinance_document_id": "doc_portaria_inep_195_2026"
+    },
+    {
+      "area": "Análise e Desenvolvimento de Sistemas",
+      "degree_type": "Tecnólogo",
+      "cine_codes": [
+        "0613S01"
+      ],
+      "cine_labels": [
+        "Sistemas de informação"
+      ],
+      "ordinance_document_id": "doc_portaria_inep_169_2026"
+    },
+    {
+      "area": "Gestão da Tecnologia da Informação",
+      "degree_type": "Tecnólogo",
+      "cine_codes": [
+        "0612G01"
+      ],
+      "cine_labels": [
+        "Gestão da tecnologia da informação"
+      ],
+      "ordinance_document_id": "doc_portaria_inep_171_2026"
+    },
+    {
+      "area": "Gestão Ambiental",
+      "degree_type": "Tecnólogo",
+      "cine_codes": [
+        "0712G01"
+      ],
+      "cine_labels": [
+        "Gestão ambiental"
+      ],
+      "ordinance_document_id": "doc_portaria_inep_170_2026"
+    },
+    {
+      "area": "Redes de Computadores",
+      "degree_type": "Tecnólogo",
+      "cine_codes": [
+        "0612R01"
+      ],
+      "cine_labels": [
+        "Redes de computadores"
+      ],
+      "ordinance_document_id": "doc_portaria_inep_172_2026"
     }
   ]
 }
