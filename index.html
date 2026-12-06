@@ -31,6 +31,7 @@
 </nav>
 <div class="nav-label second">GESTÃO</div>
 <nav>
+<a class="nav-link" href="#plano-acao" data-page="plano-acao" title="Plano de ação e governança"><span class="nav-icon">✓</span><span>Plano de ação</span></a>
 <a class="nav-link" href="#governanca" data-page="governanca" title="Governança e processos"><span class="nav-icon">◇</span><span>Governança e processos</span></a>
 <a class="nav-link" href="#administracao" data-page="administracao" title="Administração"><span class="nav-icon">⚙</span><span>Administração</span></a>
 </nav>
@@ -96,7 +97,30 @@
 <div id="matrixCompareResults" class="matrix-results"><p class="edition-muted">A comparação não altera nem publica matrizes. O arquivo selecionado permanece no navegador.</p></div></div></section>
 <section class="page" id="page-comparativos"><div class="page-head"><div><div class="eyebrow">ANÁLISE DE MUDANÇAS</div><h1>Comparativo histórico</h1><p>Comparação entre versões documentais e edições equivalentes de cada modalidade.</p></div></div><div class="panel empty"><strong>⇄</strong><h3>Comparativos após formação do acervo</h3><p>Serão destacados inclusões, alterações, exclusões, substituições e variações de prazos oficiais.</p></div></section>
 <section class="page" id="page-indicadores"><div class="page-head"><div><div class="eyebrow">DESEMPENHO E RESULTADOS</div><h1>Indicadores e resultados</h1><p>Resultados oficiais, séries históricas e indicadores institucionais.</p></div></div><div class="panel empty"><strong>▥</strong><h3>Base de resultados não conectada</h3><p>Indicadores serão calculados a partir de dados oficiais identificados por edição, modalidade e unidade de análise.</p></div></section>
+<section class="page" id="page-plano-acao">
+<div class="page-head"><div><div class="eyebrow">EXECUÇÃO E GOVERNANÇA</div><h1>Plano de ação</h1><p>Registro e acompanhamento de providências institucionais relacionadas ao ENADE.</p></div><span class="library-count">CONTROLE LOCAL</span></div>
+<div class="notice"><b>i</b><div><strong>Ambiente de trabalho local</strong><p>As ações são armazenadas somente neste navegador. Não há banco compartilhado, autenticação, atribuição automática de responsáveis ou sincronização entre usuários. Não registre dados pessoais de estudantes.</p></div></div>
+<div class="action-kpis" id="actionKpis"><div><b>0</b><small>Ações cadastradas</small></div><div><b>0</b><small>Em andamento</small></div><div><b>0</b><small>Concluídas</small></div><div><b>0</b><small>Atrasadas</small></div></div>
+<div class="panel action-form-panel"><div class="panel-head"><div><h2 id="actionFormTitle">Cadastrar nova ação</h2><p>Preencha os dados da providência e registre sua evidência.</p></div></div>
+<form id="actionForm" class="action-form">
+<input type="hidden" id="actionId">
+<label class="action-field action-wide"><span>Descrição da ação *</span><input id="actionTitle" required maxlength="180" placeholder="Ex.: revisar enquadramento CINE da oferta"></label>
+<label class="action-field"><span>Marca / instituição</span><input id="actionInstitution" maxlength="120" placeholder="UNIASSELVI / UniCesumar / IES"></label>
+<label class="action-field"><span>Curso / código e-MEC</span><input id="actionCourse" maxlength="160" placeholder="Curso ou código do curso"></label>
+<label class="action-field"><span>Frente de trabalho</span><select id="actionCategory"><option>Enquadramento de cursos</option><option>Cadastro e-MEC / CINE</option><option>Documentação e PPC</option><option>Inscrição e habilitação</option><option>Aplicação e operação</option><option>Resultados e indicadores</option><option>Governança e comunicação</option><option>Outra</option></select></label>
+<label class="action-field"><span>Prioridade</span><select id="actionPriority"><option>Alta</option><option selected>Média</option><option>Baixa</option></select></label>
+<label class="action-field"><span>Responsável</span><input id="actionOwner" maxlength="120" placeholder="Definir responsável"></label>
+<label class="action-field"><span>Prazo</span><input id="actionDue" type="date"></label>
+<label class="action-field"><span>Status</span><select id="actionStatus"><option>Não iniciada</option><option>Em andamento</option><option>Aguardando terceiro</option><option>Concluída</option><option>Cancelada</option></select></label>
+<label class="action-field action-wide"><span>Evidência / link de referência</span><input id="actionEvidence" type="url" maxlength="500" placeholder="https://..."></label>
+<label class="action-field action-wide"><span>Observações / encaminhamento</span><textarea id="actionNotes" rows="3" maxlength="1500" placeholder="Descreva o encaminhamento, decisão ou evidência necessária"></textarea></label>
+<div class="action-form-buttons"><button class="course-export" type="submit" id="saveAction">Salvar ação</button><button class="action-cancel" type="button" id="cancelActionEdit" hidden>Cancelar edição</button><span id="actionFormFeedback" role="status"></span></div>
+</form></div>
+<div class="panel action-list-panel"><div class="panel-head"><div><h2>Acompanhamento das ações</h2><p>Filtre, atualize, edite ou exporte o plano de ação.</p></div><button class="course-export" type="button" id="exportActions">Exportar CSV</button></div>
+<div class="action-filters"><input id="actionSearch" type="search" placeholder="Buscar ação, IES, curso ou responsável"><select id="actionStatusFilter"><option value="">Todos os status</option><option>Não iniciada</option><option>Em andamento</option><option>Aguardando terceiro</option><option>Concluída</option><option>Cancelada</option></select><select id="actionPriorityFilter"><option value="">Todas as prioridades</option><option>Alta</option><option>Média</option><option>Baixa</option></select></div>
+<div id="actionList"><div class="panel empty"><strong>✓</strong><h3>Nenhuma ação cadastrada</h3><p>Cadastre a primeira providência para iniciar o acompanhamento.</p></div></div></div>
+</section>
 <section class="page" id="page-governanca"><div class="page-head"><div><div class="eyebrow">PROCESSOS E RESPONSABILIDADES</div><h1>Governança e processos</h1><p>Papéis, controles, fluxos operacionais, evidências e matriz de responsabilidades.</p></div></div><div class="panel empty"><strong>◇</strong><h3>Modelo de governança em construção</h3><p>A estrutura conectará obrigações normativas a processos, áreas responsáveis e evidências institucionais.</p></div></section>
 <section class="page" id="page-administracao"><div class="page-head"><div><div class="eyebrow">CONFIGURAÇÕES</div><h1>Administração</h1><p>Integrações, permissões, parâmetros de atualização e trilha de execução.</p></div></div><div class="panel settings"><div><b>Autenticação</b><span>Não configurada</span></div><div><b>Banco de dados</b><span>Não conectado</span></div><div><b>Fontes oficiais</b><span>Links de referência cadastrados; conectores pendentes</span></div><div><b>Atualização automática</b><span>Não configurada na aplicação</span></div><div><b>Fuso horário previsto</b><span>America/Sao_Paulo</span></div><div><b>Janelas previstas</b><span>09h e 15h</span></div></div></section>
 <footer>ENADE Intelligence · Plataforma de Gestão e Inteligência Avaliativa · Vitru Educação <span>Versão inicial · <span id="year"></span></span></footer>
-</main></div><script src="assets/js/app.js"></script><script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script><script src="assets/js/course-enade.js"></script><script src="assets/js/edition-history.js"></script></body></html>
+</main></div><script src="assets/js/app.js"></script><script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script><script src="assets/js/course-enade.js"></script><script src="assets/js/action-plan.js"></script><script src="assets/js/edition-history.js"></script></body></html>
