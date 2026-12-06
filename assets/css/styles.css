@@ -103,3 +103,28 @@ body.sidebar-collapsed .sidebar{width:78px;padding-left:12px;padding-right:12px}
 @media(max-width:1050px){#page-portfolio .course-toolbar{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:700px){#page-portfolio .course-breakdowns{grid-template-columns:minmax(0,1fr)}#page-portfolio .course-toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}.portfolio-tabs{position:static}.portfolio-tab{flex:1 1 42%;padding:9px 8px}#page-portfolio .course-executive-head{align-items:flex-start;flex-direction:column}#page-portfolio .course-executive-head button{width:100%}}
 @media(max-width:420px){#page-portfolio .course-toolbar{grid-template-columns:minmax(0,1fr)}.portfolio-tab{flex-basis:100%}}
+
+
+/* Plano de ação e governança */
+.action-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin:14px 0}
+.action-kpis>div{background:#fff;border:1px solid #ebe6ed;border-top:3px solid var(--vitru-yellow);border-radius:9px;padding:14px}
+.action-kpis b{display:block;font:800 23px Manrope;color:#261d2d}.action-kpis small{font-size:10px;color:#817987}
+.action-form-panel,.action-list-panel{padding:18px;margin:14px 0;min-width:0}
+.action-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:15px}
+.action-field{display:flex;flex-direction:column;gap:6px;min-width:0}.action-field span{font-size:10px;font-weight:700;color:#514657}
+.action-field input,.action-field select,.action-field textarea,.action-filters input,.action-filters select{width:100%;min-width:0;border:1px solid #e6e0e9;border-radius:7px;background:#fff;padding:10px 11px;font:11px "DM Sans",sans-serif;color:#302638}
+.action-field textarea{resize:vertical}.action-wide{grid-column:1/-1}
+.action-form-buttons{grid-column:1/-1;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.action-cancel{border:1px solid #e6e0e9;border-radius:7px;background:#fff;padding:10px 13px;font:700 10px "DM Sans",sans-serif;color:#5c5261;cursor:pointer}
+#actionFormFeedback{font-size:10px;color:#187247}
+.action-filters{display:grid;grid-template-columns:minmax(180px,2fr) repeat(2,minmax(150px,1fr));gap:9px;margin:15px 0}
+.action-cards{display:grid;gap:10px}.action-card{border:1px solid #ebe6ed;border-radius:9px;padding:14px;background:#fff;min-width:0}
+.action-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.action-card h3{font:700 13px Manrope;margin:0 0 7px;color:#261d2d;overflow-wrap:anywhere}
+.action-card-meta{display:flex;gap:7px 14px;flex-wrap:wrap;font-size:9px;color:#817987;margin:8px 0}
+.action-card p{font-size:10px;line-height:1.5;color:#655c6a;overflow-wrap:anywhere;margin:7px 0}
+.action-pill{display:inline-flex;padding:5px 8px;border-radius:20px;background:#f1eef4;color:#62576a;font-size:9px;font-weight:700;white-space:nowrap}
+.action-pill.high{background:#fff0e8;color:#a14e22}.action-pill.done{background:#e7f5ed;color:#187247}.action-card-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.action-card-actions button,.action-card-actions a{border:1px solid #e6e0e9;border-radius:6px;background:#fff;padding:7px 9px;color:#514657;font:700 9px "DM Sans",sans-serif;text-decoration:none;cursor:pointer}
+.action-card-actions button.delete{color:#9a4141}.action-overdue{color:#a14e22;font-weight:700}
+@media(max-width:760px){.action-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.action-form{grid-template-columns:repeat(2,minmax(0,1fr))}.action-filters{grid-template-columns:1fr 1fr}.action-filters input{grid-column:1/-1}}
+@media(max-width:480px){.action-form,.action-filters{grid-template-columns:1fr}.action-wide,.action-filters input{grid-column:auto}.action-card-head{flex-direction:column}}
