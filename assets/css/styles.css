@@ -69,3 +69,37 @@ body.sidebar-collapsed .sidebar{width:78px;padding-left:12px;padding-right:12px}
 
 /* Fila de análise e acompanhamento por curso/oferta */
 .course-workflow{margin:14px 0;overflow:hidden}.workflow-summary{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0}.workflow-summary>div{display:grid;gap:4px;padding:10px;background:#f8f6f9;border-radius:7px}.workflow-summary b{font:800 17px Manrope}.workflow-summary small{font-size:8px;line-height:1.4;color:#817987}.workflow-filters{display:flex;gap:9px;margin:12px 0}.workflow-filters input,.workflow-filters select,.workflow-select,.workflow-note{min-height:34px;border:1px solid #e6e0e9;border-radius:6px;background:#fff;padding:6px 8px;font:10px "DM Sans",sans-serif;color:#302638}.workflow-filters input{flex:1;min-width:160px}.workflow-select{min-width:170px}.workflow-note{min-width:180px}.workflow-table{min-width:1450px}.workflow-table td{vertical-align:middle}.course-workflow .panel-head{gap:12px}.course-workflow .panel-head button{white-space:nowrap}@media(max-width:760px){.workflow-summary{grid-template-columns:repeat(2,1fr)}.workflow-filters{flex-direction:column}.course-workflow .panel-head{align-items:flex-start;flex-direction:column}.course-workflow .panel-head button{width:100%}}
+
+
+/* Portfólio: navegação interna, responsividade e contenção de conteúdo */
+#page-portfolio{min-width:0;max-width:100%;overflow-x:hidden}
+#page-portfolio .page-head,#page-portfolio .notice,#page-portfolio .course-upload,#page-portfolio .portfolio-summary,#page-portfolio .course-executive{min-width:0;max-width:100%}
+#page-portfolio .course-upload{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+#page-portfolio .course-upload label{min-width:220px;flex:1}
+#page-portfolio .course-upload input{max-width:100%}
+#page-portfolio .course-executive{display:grid;gap:14px}
+#page-portfolio .course-executive[hidden]{display:none}
+.portfolio-tabs{display:flex;gap:7px;flex-wrap:wrap;padding:7px;background:#f2eff4;border:1px solid #e8e2eb;border-radius:10px;position:sticky;top:8px;z-index:5}
+.portfolio-tab{appearance:none;border:1px solid transparent;border-radius:7px;background:transparent;padding:10px 13px;color:#675d6c;font:700 10px "DM Sans",sans-serif;cursor:pointer;white-space:normal}
+.portfolio-tab:hover,.portfolio-tab.active{background:#fff;color:#302638}.portfolio-tab.active{border-color:#e8e2eb;box-shadow:0 2px 8px #21112b0b}
+.portfolio-tab-panel{display:none;min-width:0;max-width:100%;gap:12px}.portfolio-tab-panel.active{display:grid}
+.portfolio-tab-panel .panel{min-width:0;max-width:100%;overflow:hidden}
+.portfolio-tab-panel .panel>div[id],.portfolio-tab-panel #courseWorkflowTable{max-width:100%;min-width:0;overflow-x:auto}
+.portfolio-tab-panel .course-table-wrap,.portfolio-tab-panel #courseWorkflowTable{max-width:100%;overflow:auto}
+.portfolio-tab-panel .course-table{min-width:980px}.portfolio-tab-panel .workflow-table{min-width:1350px}
+#page-portfolio .course-toolbar{display:grid;grid-template-columns:minmax(180px,2fr) repeat(5,minmax(135px,1fr));gap:8px}
+#page-portfolio .course-toolbar input,#page-portfolio .course-toolbar select{width:100%;min-width:0;max-width:100%;font-size:11px}
+#page-portfolio .course-results-wrap{min-width:0;max-width:100%;overflow:hidden}#page-portfolio .course-results-wrap .course-table-wrap{max-width:100%;overflow:auto}
+#page-portfolio .course-kpis{grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}
+#page-portfolio .course-breakdowns{grid-template-columns:repeat(2,minmax(0,1fr))}
+#page-portfolio .course-breakdowns>.panel{min-width:0}
+#page-portfolio .course-bar-head{flex-wrap:wrap;overflow-wrap:anywhere}#page-portfolio .course-bar-head b{min-width:0;overflow-wrap:anywhere}
+#page-portfolio .course-issues #courseIssueList{max-width:100%;overflow:auto}
+#page-portfolio .workflow-summary{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+#page-portfolio .workflow-filters{flex-wrap:wrap}#page-portfolio .workflow-filters input{min-width:180px;flex:1}
+#page-portfolio .workflow-filters select{max-width:100%;min-width:190px}
+#page-portfolio .workflow-note{min-width:170px;max-width:220px}
+#page-portfolio .library-footnote{overflow-wrap:anywhere}
+@media(max-width:1050px){#page-portfolio .course-toolbar{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){#page-portfolio .course-breakdowns{grid-template-columns:minmax(0,1fr)}#page-portfolio .course-toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}.portfolio-tabs{position:static}.portfolio-tab{flex:1 1 42%;padding:9px 8px}#page-portfolio .course-executive-head{align-items:flex-start;flex-direction:column}#page-portfolio .course-executive-head button{width:100%}}
+@media(max-width:420px){#page-portfolio .course-toolbar{grid-template-columns:minmax(0,1fr)}.portfolio-tab{flex-basis:100%}}
