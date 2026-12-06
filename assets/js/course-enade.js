@@ -193,11 +193,12 @@
       const data=XLSX.utils.sheet_to_json(sheet,{defval:"",raw:false});
       if(!data.length||!data[0]["SITUACAO DO CURSO"]||!data[0]["CÓDIGO CINE RÓTULO"])throw new Error("A planilha não contém os cabeçalhos esperados da base e-MEC.");
       rows=data.filter(r=>norm(r["SITUACAO DO CURSO"]).toLocaleLowerCase("pt-BR")==="em atividade").map(r=>({...r,...classify(r,rules)}));
-      page=1;render();
+      populateImpactFilters();page=1;render();
     }catch(e){$("courseResults").textContent="Não foi possível processar a planilha: "+e.message;}
   });
   $("exportCourseCsv")?.addEventListener("click",exportFilteredCsv);
   $("exportCourseWorkflow")?.addEventListener("click",exportWorkflow);
-  ["workflowSearch","workflowStatusFilter"].forEach(id=>$(id)?.addEventListener(id==="workflowSearch"?"input":"change",renderWorkflow));\n  ["courseSearch","courseBrand","courseTrack","courseIes","courseModality","courseStatus"].forEach(id=>$(id).addEventListener(id==="courseSearch"?"input":"change",()=>{page=1;render();}));
+  ["workflowSearch","workflowStatusFilter"].forEach(id=>$(id)?.addEventListener(id==="workflowSearch"?"input":"change",renderWorkflow));
+  ["courseSearch","courseBrand","courseTrack","courseIes","courseModality","courseStatus"].forEach(id=>$(id).addEventListener(id==="courseSearch"?"input":"change",()=>{page=1;render();}));
   init();
 })();
