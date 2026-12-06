@@ -1,7 +1,7 @@
 (() => {
   const pages = [...document.querySelectorAll(".page")];
   const links = [...document.querySelectorAll("[data-page]")];
-  const names = {dashboard:"Visão geral",agenda:"Agenda e cronogramas",radar:"Radar regulatório",documentos:"Biblioteca normativa",portfolio:"Portfólio e matrizes","historico-edicoes":"Histórico por edição",comparativos:"Comparativo histórico",indicadores:"Indicadores e resultados",governanca:"Governança e processos",administracao:"Administração"};
+  const names = {dashboard:"Visão geral",agenda:"Agenda e cronogramas",radar:"Radar regulatório",documentos:"Biblioteca normativa",portfolio:"Portfólio e matrizes","historico-edicoes":"Histórico por edição",comparativos:"Comparativo histórico",indicadores:"Indicadores e resultados",governanca:"Governança e processos","plano-acao":"Plano de ação",administracao:"Administração"};
   const sidebar = document.getElementById("sidebar");
   const toggle = document.getElementById("menuToggle");
   const mobileQuery = window.matchMedia("(max-width: 760px)");
