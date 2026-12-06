@@ -37,3 +37,11 @@ body.sidebar-collapsed .sidebar{width:78px;padding-left:12px;padding-right:12px}
 .document-actions small{font-size:8px;color:#8a818e}
 .library-footnote{font-size:9px;line-height:1.6;color:#8a818e;margin:13px 2px}
 @media(max-width:760px){.library-toolbar{flex-direction:column}.library-toolbar select{width:100%}.document-card{padding:14px}.document-card-top{align-items:flex-start;flex-direction:column}.document-status{text-align:left}.document-actions{align-items:flex-start;flex-direction:column}}
+
+/* Portfólio institucional e cruzamento de matrizes */
+.portfolio-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 14px}
+.portfolio-summary>div{background:#fff;border:1px solid #ebe6ed;border-radius:9px;padding:12px 14px;display:flex;align-items:baseline;gap:9px}
+.portfolio-summary b{font:800 19px Manrope;color:#261d2d}
+.portfolio-summary small{font-size:9px;color:#817987}
+.portfolio-note{font-size:9px;line-height:1.6;color:#716879;background:#f8f6f9;border-left:2px solid var(--vitru-yellow);padding:8px 10px;margin:0 0 10px}
+@media(max-width:760px){.portfolio-summary{grid-template-columns:1fr}.portfolio-summary>div{padding:10px 12px}}
